@@ -162,6 +162,7 @@ function AuthScreen({ mode, setMode, onClose, onAuthenticated }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const submit = async () => {
@@ -190,7 +191,15 @@ function AuthScreen({ mode, setMode, onClose, onAuthenticated }) {
         <Text style={styles.authSubtitle}>{mode === 'register' ? 'Sign up to get started.' : 'Log in to your account.'}</Text>
         {mode === 'register' && <View style={styles.authField}><Text style={styles.authLabel}>FULL NAME</Text><TextInput value={name} onChangeText={setName} placeholder="Full name" style={styles.authInput} autoCapitalize="words" /></View>}
         <View style={styles.authField}><Text style={styles.authLabel}>EMAIL ADDRESS</Text><TextInput value={email} onChangeText={setEmail} placeholder="you@example.com" style={styles.authInput} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} /></View>
-        <View style={styles.authField}><Text style={styles.authLabel}>PASSWORD</Text><TextInput value={password} onChangeText={setPassword} placeholder="Password" style={styles.authInput} secureTextEntry autoCapitalize="none" /></View>
+        <View style={styles.authField}>
+          <Text style={styles.authLabel}>PASSWORD</Text>
+          <View style={styles.authPasswordRow}>
+            <TextInput value={password} onChangeText={setPassword} placeholder="Password" style={styles.authPasswordInput} secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} />
+            <Pressable onPress={() => setShowPassword((visible) => !visible)} style={styles.authPasswordToggle} accessibilityRole="button" accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
+              <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={palette.green} />
+            </Pressable>
+          </View>
+        </View>
         {!!error && <Text style={styles.authError}>{error}</Text>}
         <Pressable disabled={busy} onPress={submit} style={styles.authSubmit}>{busy ? <ActivityIndicator color={palette.white} /> : <Text style={styles.authSubmitText}>{mode === 'register' ? 'CREATE ACCOUNT' : 'LOG IN'}</Text>}</Pressable>
         <View style={styles.authSwitchRow}><Text style={styles.authSwitchText}>{mode === 'register' ? 'Already have an account?' : "Don't have an account?"}</Text><Pressable onPress={() => { setError(''); setMode(mode === 'register' ? 'login' : 'register'); }}><Text style={styles.authSwitchAction}>{mode === 'register' ? 'Log in' : 'Sign up'}</Text></Pressable></View>
@@ -478,6 +487,9 @@ const styles = StyleSheet.create({
   authField: { marginBottom: 19 },
   authLabel: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.2, marginBottom: 9 },
   authInput: { height: 52, borderWidth: 1, borderColor: '#DCE5DE', borderRadius: 8, backgroundColor: palette.white, paddingHorizontal: 14, color: palette.green, fontSize: 14 },
+  authPasswordRow: { height: 52, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#DCE5DE', borderRadius: 8, backgroundColor: palette.white },
+  authPasswordInput: { flex: 1, height: '100%', paddingHorizontal: 14, color: palette.green, fontSize: 14 },
+  authPasswordToggle: { height: '100%', paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
   authError: { color: '#A40000', fontSize: 12, lineHeight: 18, marginBottom: 14 },
   authSubmit: { minHeight: 52, backgroundColor: palette.green, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginTop: 5 },
   authSubmitText: { color: palette.white, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
