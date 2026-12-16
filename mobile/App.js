@@ -84,11 +84,7 @@ function PropertyDetails({ property, onBack }) {
   return (
     <View style={styles.screen}>
       <View style={styles.detailTopBar}>
-        <Pressable onPress={onBack} style={styles.backButton} accessibilityRole="button">
-          <Ionicons name="chevron-back" size={21} color={palette.green} />
-        </Pressable>
         <Text style={styles.detailTopTitle}>PROPERTY DETAILS</Text>
-        <View style={styles.topBarSpacer} />
       </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.detailScroll}>
         <View style={styles.detailHero}>
@@ -124,6 +120,10 @@ function PropertyDetails({ property, onBack }) {
             <Text style={styles.infoNoteTitle}>Interested in this property?</Text>
             <Text style={styles.infoNoteText}>Contact the property management team for further information and viewing arrangements.</Text>
           </View>
+          <Pressable onPress={onBack} style={styles.detailBackButton} accessibilityRole="button">
+            <Ionicons name="arrow-back" size={16} color={palette.white} />
+            <Text style={styles.detailBackButtonText}>BACK TO PROPERTIES</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </View>
@@ -274,16 +274,7 @@ export default function App() {
                             <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
                           </View>
                         </View>
-                        <View style={styles.navigationLinks}>
-                          <Pressable onPress={() => { setActiveTab('home'); setSearch(''); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }} style={styles.navigationButton} accessibilityRole="button">
-                            <Ionicons name="home-outline" size={14} color={palette.white} />
-                            <Text style={styles.navigationText}>Home</Text>
-                          </Pressable>
-                          <Pressable onPress={() => { setActiveTab('properties'); setSearch(''); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }} style={[styles.navigationButton, styles.navigationButtonActive]} accessibilityRole="button">
-                            <Ionicons name="business-outline" size={14} color={palette.white} />
-                            <Text style={styles.navigationText}>Properties</Text>
-                          </Pressable>
-                        </View>
+
                       </View>
                       <View style={styles.heroCopy}>
                         <Text style={styles.heroEyebrow}>PROPERTY MANAGEMENT, MADE SIMPLE</Text>
@@ -391,10 +382,6 @@ const styles = StyleSheet.create({
   heroActionText: { color: palette.greenDark, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   navigationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
-  navigationLinks: { flexDirection: 'row', alignItems: 'center', marginLeft: 8 },
-  navigationButton: { paddingVertical: 9, paddingHorizontal: 9, flexDirection: 'row', alignItems: 'center', gap: 5 },
-  navigationButtonActive: { borderBottomWidth: 1, borderBottomColor: '#E0CBAA' },
-  navigationText: { color: palette.white, fontSize: 11, fontWeight: '600' },
   brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
   brandCaption: { color: 'rgba(255,255,255,0.82)', fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
   heroEyebrow: { color: '#E0CBAA', fontSize: 9, fontWeight: '700', letterSpacing: 2.1, marginTop: 0 },
@@ -439,10 +426,9 @@ const styles = StyleSheet.create({
   retryButton: { backgroundColor: palette.green, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 22, paddingVertical: 11, borderRadius: 9, marginTop: 18 },
   retryText: { color: palette.white, fontSize: 12, fontWeight: '800' },
   detailTopBar: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.line },
-  backButton: { width: 35, height: 35, borderRadius: 11, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center' },
-
+  detailBackButton: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 9, backgroundColor: palette.green, paddingHorizontal: 17, paddingVertical: 13, marginTop: 25 },
+  detailBackButtonText: { color: palette.white, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
   detailTopTitle: { color: palette.ink, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
-  topBarSpacer: { width: 35 },
   detailScroll: { paddingBottom: 35 },
   detailHero: { position: 'relative' },
   detailImage: { width: '100%', height: 275, backgroundColor: '#E8EDE9' },
