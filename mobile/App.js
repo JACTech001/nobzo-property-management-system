@@ -361,7 +361,7 @@ export default function App() {
                   {renderSearchSection()}
                   {renderListingsHeading()}
                 </View>
-              ) : (
+              ) : activeTab === 'properties' ? (
                 <View style={styles.propertiesPageHeader}>
                   <View style={styles.propertiesBrand}>
                     <Text style={styles.pageBrandName}>NOBZO VERSE</Text>
@@ -371,6 +371,37 @@ export default function App() {
                   <Text style={styles.propertiesPageSubtitle}>Browse available properties and find the right space for you.</Text>
                   {renderSearchSection()}
                   {renderListingsHeading()}
+                </View>
+              ) : (
+                <View style={styles.accountPage}>
+                  <View style={styles.propertiesBrand}>
+                    <Text style={styles.pageBrandName}>NOBZO VERSE</Text>
+                    <Text style={styles.pageBrandCaption}>PROPERTY MANAGEMENT</Text>
+                  </View>
+                  <Text style={styles.propertiesPageTitle}>Account</Text>
+                  {authUser ? (
+                    <View style={styles.accountPanel}>
+                      <View style={styles.accountAvatar}><Ionicons name="person-outline" size={27} color={palette.green} /></View>
+                      <Text style={styles.accountName}>{authUser.name}</Text>
+                      <Text style={styles.accountEmail}>{authUser.email}</Text>
+                      <Text style={styles.accountRole}>{authUser.role || 'USER'}</Text>
+                      <Pressable onPress={() => setAuthUser(null)} style={styles.accountLogout}>
+                        <Text style={styles.accountLogoutText}>LOG OUT</Text>
+                      </Pressable>
+                    </View>
+                  ) : (
+                    <View style={styles.accountPanel}>
+                      <View style={styles.accountAvatar}><Ionicons name="person-outline" size={27} color={palette.green} /></View>
+                      <Text style={styles.accountName}>Welcome</Text>
+                      <Text style={styles.accountDescription}>Log in or create an account to access your account.</Text>
+                      <Pressable onPress={() => setAuthMode('login')} style={styles.accountPrimary}>
+                        <Text style={styles.accountPrimaryText}>LOG IN</Text>
+                      </Pressable>
+                      <Pressable onPress={() => setAuthMode('register')} style={styles.accountSecondary}>
+                        <Text style={styles.accountSecondaryText}>CREATE ACCOUNT</Text>
+                      </Pressable>
+                    </View>
+                  )}
                 </View>
               )
             }
@@ -414,6 +445,16 @@ export default function App() {
               <Ionicons name={activeTab === 'properties' ? "business" : "business-outline"} size={21} color={activeTab === 'properties' ? palette.green : palette.green} />
               <Text style={[styles.bottomNavigationText, activeTab === 'properties' && styles.bottomNavigationTextActive]}>PROPERTIES</Text>
               <View style={[styles.bottomNavigationIndicator, activeTab === 'properties' && styles.bottomNavigationIndicatorActive]} />
+            </Pressable>
+            <Pressable
+              onPress={() => { setActiveTab('account'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}
+              style={styles.bottomNavigationItem}
+              accessibilityRole="button"
+              accessibilityState={{ selected: activeTab === 'account' }}
+            >
+              <Ionicons name={activeTab === 'account' ? "person" : "person-outline"} size={21} color={palette.green} />
+              <Text style={[styles.bottomNavigationText, activeTab === 'account' && styles.bottomNavigationTextActive]}>ACCOUNT</Text>
+              <View style={[styles.bottomNavigationIndicator, activeTab === 'account' && styles.bottomNavigationIndicatorActive]} />
             </Pressable>
           </View>
           {!loading && !error && filteredProperties.length === 0 && properties.length > 0 && (
@@ -473,6 +514,19 @@ const styles = StyleSheet.create({
   clearSearchText: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 1 },
   searchHint: { color: palette.green, fontSize: 10, marginTop: 8 },
   propertiesPageHeader: { backgroundColor: palette.canvas, paddingTop: 25 },
+  accountPage: { flex: 1, backgroundColor: palette.canvas, paddingTop: 25 },
+  accountPanel: { marginHorizontal: 22, marginTop: 24, backgroundColor: palette.white, padding: 22, alignItems: 'center' },
+  accountAvatar: { width: 62, height: 62, borderRadius: 31, backgroundColor: palette.canvas, alignItems: 'center', justifyContent: 'center', marginBottom: 15 },
+  accountName: { color: palette.green, fontSize: 21, fontFamily: 'Georgia', marginTop: 3 },
+  accountEmail: { color: palette.green, fontSize: 12, marginTop: 7 },
+  accountRole: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.2, marginTop: 12 },
+  accountDescription: { color: palette.green, fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 8, marginBottom: 20 },
+  accountPrimary: { width: '100%', minHeight: 48, backgroundColor: palette.green, alignItems: 'center', justifyContent: 'center', marginTop: 20 },
+  accountPrimaryText: { color: palette.white, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
+  accountSecondary: { width: '100%', minHeight: 48, borderWidth: 1, borderColor: palette.green, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
+  accountSecondaryText: { color: palette.green, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
+  accountLogout: { width: '100%', minHeight: 46, borderWidth: 1, borderColor: palette.green, alignItems: 'center', justifyContent: 'center', marginTop: 22 },
+  accountLogoutText: { color: palette.green, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
   propertiesBrand: { paddingHorizontal: 22, marginBottom: 15 },
   pageBrand: { flexShrink: 1 },
   pageBrandName: { color: palette.green, fontSize: 16, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.4 },
