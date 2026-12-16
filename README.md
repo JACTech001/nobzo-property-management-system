@@ -78,7 +78,14 @@ For protected endpoints, send `Authorization: Bearer <token>`.
 
 ## Mobile setup
 
-Mobile setup and API configuration will be documented after the Expo screens and API integration are implemented.
+Requirements: Node.js 18+ and Expo Go or an Android/iOS simulator.
+
+1. Open a terminal in `mobile/`.
+2. Install dependencies with `npm install`.
+3. Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL` to the backend API URL. For a physical phone, use the computer's LAN IP address (for example, `http://192.168.1.10:5000/api`) instead of `localhost`.
+4. Start Expo with `npx expo start` and open the app in Expo Go or a simulator.
+
+The app requests property data from `GET /api/properties` and `GET /api/properties/:id`. It includes loading, error, empty, pull-to-refresh, and property detail states.
 
 ## Security notes
 
