@@ -86,10 +86,13 @@ function PropertyDetails({ property, onBack }) {
   return (
     <View style={styles.screen}>
       <View style={styles.detailTopBar}>
-        <Text style={styles.detailTopTitle}>PROPERTY DETAILS</Text>
+        <View style={styles.pageBrand}>
+          <Text style={styles.pageBrandName}>NOBZO VERSE</Text>
+          <Text style={styles.pageBrandCaption}>PROPERTY MANAGEMENT</Text>
+        </View>
         <Pressable onPress={onBack} style={({ pressed }) => [styles.detailTopBackButton, pressed && styles.actionPressed]} accessibilityRole="button" accessibilityLabel="Back to properties">
           <Text style={styles.detailTopBackText}>BACK</Text>
-          <Ionicons name="arrow-forward" size={15} color={palette.green} />
+          <Ionicons name="arrow-back" size={15} color={palette.green} />
         </Pressable>
       </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.detailScroll}>
@@ -360,7 +363,10 @@ export default function App() {
                 </View>
               ) : (
                 <View style={styles.propertiesPageHeader}>
-                  <Text style={styles.propertiesEyebrow}>NOBZO VERSE</Text>
+                  <View style={styles.propertiesBrand}>
+                    <Text style={styles.pageBrandName}>NOBZO VERSE</Text>
+                    <Text style={styles.pageBrandCaption}>PROPERTY MANAGEMENT</Text>
+                  </View>
                   <Text style={styles.propertiesPageTitle}>Properties</Text>
                   <Text style={styles.propertiesPageSubtitle}>Browse available properties and find the right space for you.</Text>
                   {renderSearchSection()}
@@ -467,7 +473,10 @@ const styles = StyleSheet.create({
   clearSearchText: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 1 },
   searchHint: { color: palette.green, fontSize: 10, marginTop: 8 },
   propertiesPageHeader: { backgroundColor: palette.canvas, paddingTop: 25 },
-  propertiesEyebrow: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.8, paddingHorizontal: 22 },
+  propertiesBrand: { paddingHorizontal: 22, marginBottom: 15 },
+  pageBrand: { flexShrink: 1 },
+  pageBrandName: { color: palette.green, fontSize: 16, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.4 },
+  pageBrandCaption: { color: palette.green, fontSize: 8, fontWeight: '700', letterSpacing: 1.8, marginTop: 5 },
   propertiesPageTitle: { color: palette.green, fontFamily: 'Georgia', fontSize: 34, fontWeight: 'normal', marginTop: 7, paddingHorizontal: 22 },
   propertiesPageSubtitle: { color: palette.green, fontSize: 13, lineHeight: 20, marginTop: 7, paddingHorizontal: 22, marginBottom: 5 },
   noResults: { minHeight: 220, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
@@ -521,7 +530,7 @@ const styles = StyleSheet.create({
   stateText: { color: palette.green, fontSize: 12, lineHeight: 19, textAlign: 'center', marginTop: 7 },
   retryButton: { backgroundColor: palette.green, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 23, paddingVertical: 13, minHeight: 46, borderRadius: 10, marginTop: 18, elevation: 2 },
   retryText: { color: palette.white, fontSize: 12, fontWeight: '800' },
-  detailTopBar: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.canvas },
+  detailTopBar: { minHeight: 66, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.canvas },
   detailTopBackButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, backgroundColor: 'transparent' },
   detailTopBackText: { color: palette.green, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
   detailTopTitle: { color: palette.green, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
