@@ -3,6 +3,7 @@ import {
   ActivityIndicator, FlatList, Image, ImageBackground, Pressable, RefreshControl,
   SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { fetchProperties, fetchProperty } from './src/api/client';
 
 const palette = {
@@ -27,6 +28,7 @@ const formatPrice = (value) => {
 function LocationLine({ location, light = false }) {
   return (
     <View style={styles.locationLine}>
+      <Ionicons name="location-outline" size={14} color={light ? palette.white : palette.muted} style={styles.locationIcon} />
       <Text style={[styles.locationText, light && styles.lightText]} numberOfLines={1}>{location}</Text>
     </View>
   );
@@ -50,6 +52,7 @@ function PropertyCard({ property, onPress, index }) {
           </View>
         )}
         <View style={styles.imageCount}>
+          <Ionicons name="images-outline" size={12} color={palette.white} />
           <Text style={styles.imageCountText}>{property.images?.length || 0} photos</Text>
         </View>
       </View>
@@ -63,7 +66,10 @@ function PropertyCard({ property, onPress, index }) {
             <Text style={styles.priceCaption}>LISTING PRICE</Text>
             <Text style={styles.price}>{formatPrice(property.price)}</Text>
           </View>
-          <Text style={styles.viewDetailsText}>VIEW PROPERTY</Text>
+          <View style={styles.viewDetailsAction}>
+            <Text style={styles.viewDetailsText}>VIEW PROPERTY</Text>
+            <Ionicons name="arrow-forward" size={14} color={palette.green} />
+          </View>
         </View>
       </View>
     </Pressable>
@@ -78,11 +84,7 @@ function PropertyDetails({ property, onBack }) {
   return (
     <View style={styles.screen}>
       <View style={styles.detailTopBar}>
-        <Pressable onPress={onBack} style={styles.backButton} accessibilityRole="button">
-          <Text style={styles.backButtonText}>Back</Text>
-        </Pressable>
         <Text style={styles.detailTopTitle}>PROPERTY DETAILS</Text>
-        <View style={styles.topBarSpacer} />
       </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.detailScroll}>
         <View style={styles.detailHero}>
@@ -118,6 +120,10 @@ function PropertyDetails({ property, onBack }) {
             <Text style={styles.infoNoteTitle}>Interested in this property?</Text>
             <Text style={styles.infoNoteText}>Contact the property management team for further information and viewing arrangements.</Text>
           </View>
+          <Pressable onPress={onBack} style={styles.detailBackButton} accessibilityRole="button">
+            <Ionicons name="arrow-back" size={16} color={palette.white} />
+            <Text style={styles.detailBackButtonText}>BACK TO PROPERTIES</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </View>
@@ -135,9 +141,11 @@ function StateView({ loading, error, empty, onRetry }) {
         </>
       ) : (
         <>
+          <Ionicons name={error ? 'alert-circle-outline' : 'home-outline'} size={32} color={palette.green} />
           <Text style={styles.stateTitle}>{error ? 'We couldn’t load listings' : 'No properties just yet'}</Text>
           <Text style={styles.stateText}>{error || 'New property listings will appear here when they become available.'}</Text>
           <Pressable style={styles.retryButton} onPress={onRetry}>
+            <Ionicons name="refresh" size={15} color={palette.white} />
             <Text style={styles.retryText}>Try again</Text>
           </Pressable>
         </>
@@ -178,7 +186,7 @@ export default function App() {
     const term = search.trim().toLowerCase();
     if (!term) return properties;
     return properties.filter((item) =>
-      [item.title, item.location, item.description].filter(Boolean).some((value) => value.toLowerCase().includes(term))
+      [item.title, item.location, item.description].filter((value) => typeof value === 'string').some((value) => value.toLowerCase().includes(term))
     );
   }, [properties, search]);
 
@@ -195,6 +203,47 @@ export default function App() {
     }
   };
 
+  const renderSearchSection = () => (
+    <View style={styles.searchArea}>
+      <View style={styles.searchHeadingRow}>
+        <Text style={styles.searchLabel}>FIND A PROPERTY</Text>
+        {search.length > 0 && (
+          <Pressable onPress={() => setSearch('')} accessibilityRole="button" accessibilityLabel="Clear search" style={styles.clearSearchButton}>
+            <Text style={styles.clearSearchText}>CLEAR</Text>
+            <Ionicons name="close-circle" size={15} color={palette.muted} />
+          </Pressable>
+        )}
+      </View>
+      <View style={styles.searchBox}>
+        <Ionicons name="search-outline" size={19} color={palette.muted} style={styles.searchIcon} />
+        <TextInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search by title, location or description"
+          placeholderTextColor="#929D95"
+          style={styles.searchInput}
+          returnKeyType="search"
+          autoCapitalize="none"
+          autoCorrect={false}
+          accessibilityLabel="Search properties"
+        />
+      </View>
+      <Text style={styles.searchHint}>Try a property name, area or keyword.</Text>
+    </View>
+  );
+
+  const renderListingsHeading = () => (
+    <View style={styles.sectionHeader}>
+      <View>
+        <Text style={styles.sectionEyebrow}>{activeTab === 'home' ? 'EXPLORE OUR COLLECTION' : 'AVAILABLE TO EXPLORE'}</Text>
+        <Text style={styles.sectionTitle}>{search.trim() ? 'Search results' : 'Available properties'}</Text>
+      </View>
+      {!loading && !error && (
+        <View style={styles.countPill}><Text style={styles.countText}>{filteredProperties.length} {filteredProperties.length === 1 ? 'PROPERTY' : 'PROPERTIES'}</Text></View>
+      )}
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor={palette.canvas} />
@@ -210,10 +259,10 @@ export default function App() {
               <PropertyCard property={item} index={index} onPress={() => openProperty(item.id)} />
             )}
             ListHeaderComponent={
-              <View>
+              activeTab === 'home' ? (
                 <View>
                   <ImageBackground
-                    source={properties[0]?.images?.[0] ? { uri: properties[0].images[0] } : undefined}
+                    source={{ uri: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=85' }}
                     style={styles.heroBanner}
                     imageStyle={styles.heroBannerImage}
                   >
@@ -225,65 +274,46 @@ export default function App() {
                             <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
                           </View>
                         </View>
-                        <View style={styles.navigationLinks}>
-                          <Pressable
-                            onPress={() => listRef.current?.scrollToOffset({ offset: 0, animated: true })}
-                            style={styles.navigationButton}
-                            accessibilityRole="button"
-                            accessibilityLabel="Go to home"
-                          >
-                            <Text style={styles.navigationText}>Home</Text>
-                          </Pressable>
-                          <Pressable
-                            onPress={() => listRef.current?.scrollToOffset({ offset: 510, animated: true })}
-                            style={[styles.navigationButton, styles.navigationButtonActive]}
-                            accessibilityRole="button"
-                            accessibilityLabel="Browse properties"
-                          >
-                            <Text style={styles.navigationText}>Properties</Text>
-                          </Pressable>
-                        </View>
+
                       </View>
                       <View style={styles.heroCopy}>
-                        <Text style={styles.heroEyebrow}>A BETTER WAY TO FIND HOME</Text>
-                        <Text style={styles.heading}>Find a place{ '\n' }that feels like <Text style={styles.headingAccent}>yours.</Text></Text>
-                        <Text style={styles.subheading}>Thoughtfully presented properties for the way you want to live.</Text>
+                        <Text style={styles.heroEyebrow}>PROPERTY MANAGEMENT, MADE SIMPLE</Text>
+                        <Text style={styles.heading}>Find a place{ '\\n' }that feels like <Text style={styles.headingAccent}>yours.</Text></Text>
+                        <Text style={styles.subheading}>Explore homes and spaces selected for the way you want to live.</Text>
+                        <Pressable style={styles.heroAction} onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}>
+                          <Text style={styles.heroActionText}>EXPLORE PROPERTIES</Text>
+                          <Ionicons name="arrow-forward" size={15} color={palette.greenDark} />
+                        </Pressable>
                       </View>
                     </View>
                   </ImageBackground>
-                  <View style={styles.searchArea}>
-                    <View style={styles.searchBox}>
-                      <TextInput
-                        value={search}
-                        onChangeText={setSearch}
-                        placeholder="Search by property or location"
-                        placeholderTextColor="#929D95"
-                        style={styles.searchInput}
-                        returnKeyType="search"
-                        clearButtonMode="while-editing"
-                      />
-                    </View>
-                  </View>
+                  {renderSearchSection()}
+                  {renderListingsHeading()}
                 </View>
-                <View style={styles.sectionHeader}>
-                  <View>
-                    <Text style={styles.sectionEyebrow}>EXPLORE OUR COLLECTION</Text>
-                    <Text style={styles.sectionTitle}>Available properties</Text>
-                  </View>
-                  {!loading && !error && (
-                    <View style={styles.countPill}><Text style={styles.countText}>{filteredProperties.length} LISTED</Text></View>
-                  )}
+              ) : (
+                <View style={styles.propertiesPageHeader}>
+                  <Text style={styles.propertiesEyebrow}>NOBZO VERSE</Text>
+                  <Text style={styles.propertiesPageTitle}>Properties</Text>
+                  <Text style={styles.propertiesPageSubtitle}>Browse available properties and find the right space for you.</Text>
+                  {renderSearchSection()}
+                  {renderListingsHeading()}
                 </View>
-                {detailLoading && (
-                  <View style={styles.inlineLoading}><ActivityIndicator color={palette.green} /><Text style={styles.inlineLoadingText}>Opening property…</Text></View>
-                )}
-              </View>
+              )
             }
             ListEmptyComponent={
               loading || error ? (
                 <StateView loading={loading} error={error} onRetry={() => loadProperties()} />
+              ) : search.trim() ? (
+                <View style={styles.noResults}>
+                  <Ionicons name="search-outline" size={28} color={palette.muted} />
+                  <Text style={styles.stateTitle}>No matching properties</Text>
+                  <Text style={styles.stateText}>Try a different property name, location or keyword.</Text>
+                  <Pressable style={styles.clearResultsButton} onPress={() => setSearch('')}>
+                    <Text style={styles.clearResultsText}>Clear search</Text>
+                  </Pressable>
+                </View>
               ) : (
-                <StateView empty onRetry={() => { setSearch(''); loadProperties(); }} />
+                <StateView empty onRetry={() => loadProperties()} />
               )
             }
             contentContainerStyle={styles.listContent}
@@ -297,15 +327,17 @@ export default function App() {
               accessibilityRole="button"
               accessibilityState={{ selected: activeTab === 'home' }}
             >
+              <Ionicons name={activeTab === 'home' ? "home" : "home-outline"} size={21} color={activeTab === 'home' ? palette.greenDark : palette.muted} />
               <Text style={[styles.bottomNavigationText, activeTab === 'home' && styles.bottomNavigationTextActive]}>HOME</Text>
               <View style={[styles.bottomNavigationIndicator, activeTab === 'home' && styles.bottomNavigationIndicatorActive]} />
             </Pressable>
             <Pressable
-              onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 510, animated: true }); }}
+              onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}
               style={styles.bottomNavigationItem}
               accessibilityRole="button"
               accessibilityState={{ selected: activeTab === 'properties' }}
             >
+              <Ionicons name={activeTab === 'properties' ? "business" : "business-outline"} size={21} color={activeTab === 'properties' ? palette.greenDark : palette.muted} />
               <Text style={[styles.bottomNavigationText, activeTab === 'properties' && styles.bottomNavigationTextActive]}>PROPERTIES</Text>
               <View style={[styles.bottomNavigationIndicator, activeTab === 'properties' && styles.bottomNavigationIndicatorActive]} />
             </Pressable>
@@ -324,7 +356,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.canvas },
   listContent: { paddingBottom: 100 },
   bottomNavigation: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 66, backgroundColor: palette.white, borderTopWidth: 1, borderTopColor: palette.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingBottom: 5 },
-  bottomNavigationItem: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'center' },
+  bottomNavigationItem: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'center', gap: 4 },
   bottomNavigationText: { color: palette.muted, fontSize: 10, fontWeight: '700', letterSpacing: 1.1 },
   bottomNavigationTextActive: { color: palette.greenDark },
   bottomNavigationIndicator: { width: 20, height: 2, backgroundColor: 'transparent', marginTop: 7 },
@@ -333,13 +365,23 @@ const styles = StyleSheet.create({
   heroBannerImage: { resizeMode: 'cover' },
   heroShade: { flex: 1, backgroundColor: 'rgba(12, 22, 17, 0.43)', paddingHorizontal: 23, paddingTop: 22, paddingBottom: 34, justifyContent: 'space-between' },
   heroCopy: { maxWidth: 340, paddingBottom: 4 },
-  searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 8, paddingBottom: 18 },
+  searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 19, paddingBottom: 17 },
+  searchHeadingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  searchLabel: { color: palette.greenDark, fontSize: 9, fontWeight: '800', letterSpacing: 1.4 },
+  clearSearchButton: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  clearSearchText: { color: palette.muted, fontSize: 9, fontWeight: '700', letterSpacing: 1 },
+  searchHint: { color: palette.muted, fontSize: 10, marginTop: 8 },
+  propertiesPageHeader: { backgroundColor: palette.canvas, paddingTop: 25 },
+  propertiesEyebrow: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.8, paddingHorizontal: 22 },
+  propertiesPageTitle: { color: palette.ink, fontFamily: 'Georgia', fontSize: 34, fontWeight: 'normal', marginTop: 7, paddingHorizontal: 22 },
+  propertiesPageSubtitle: { color: palette.muted, fontSize: 13, lineHeight: 20, marginTop: 7, paddingHorizontal: 22, marginBottom: 5 },
+  noResults: { minHeight: 220, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
+  clearResultsButton: { marginTop: 17, paddingVertical: 10, paddingHorizontal: 16, backgroundColor: palette.soft },
+  clearResultsText: { color: palette.greenDark, fontSize: 12, fontWeight: '700' },
+  heroAction: { alignSelf: 'flex-start', backgroundColor: '#E0CBAA', paddingHorizontal: 15, paddingVertical: 12, marginTop: 20, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  heroActionText: { color: palette.greenDark, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   navigationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
-  navigationLinks: { flexDirection: 'row', alignItems: 'center', marginLeft: 8 },
-  navigationButton: { paddingVertical: 9, paddingHorizontal: 9 },
-  navigationButtonActive: { borderBottomWidth: 1, borderBottomColor: '#E0CBAA' },
-  navigationText: { color: palette.white, fontSize: 11, fontWeight: '600' },
   brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
   brandCaption: { color: 'rgba(255,255,255,0.82)', fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
   heroEyebrow: { color: '#E0CBAA', fontSize: 9, fontWeight: '700', letterSpacing: 2.1, marginTop: 0 },
@@ -347,6 +389,7 @@ const styles = StyleSheet.create({
   headingAccent: { color: '#E0CBAA', fontStyle: 'italic' },
   subheading: { color: 'rgba(255,255,255,0.9)', fontSize: 14, lineHeight: 23, marginTop: 13, maxWidth: 310 },
   searchBox: { height: 52, borderBottomWidth: 1, borderBottomColor: '#D9E0DA', backgroundColor: palette.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 2, marginTop: 25 },
+  searchIcon: { marginRight: 10 },
   searchInput: { flex: 1, color: palette.ink, fontSize: 14, paddingVertical: 0 },
   sectionHeader: { paddingHorizontal: 22, paddingTop: 25, paddingBottom: 15, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   sectionEyebrow: { color: palette.muted, fontSize: 9, fontWeight: '600', letterSpacing: 1.7 },
@@ -362,29 +405,30 @@ const styles = StyleSheet.create({
   placeholderText: { color: palette.muted, fontSize: 12 },
   imageTag: { position: 'absolute', top: 13, left: 13, backgroundColor: 'rgba(255,255,255,0.94)', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 6 },
   imageTagText: { color: palette.green, fontSize: 8, fontWeight: '900', letterSpacing: 1 },
-  imageCount: { position: 'absolute', right: 12, bottom: 12, backgroundColor: 'rgba(23,33,29,0.72)', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 6 },
+  imageCount: { position: 'absolute', right: 12, bottom: 12, backgroundColor: 'rgba(23,33,29,0.72)', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
   imageCountText: { color: palette.white, fontSize: 9, fontWeight: '700' },
   cardBody: { paddingHorizontal: 16, paddingTop: 15, paddingBottom: 16 },
   cardTitleRow: { flexDirection: 'row', alignItems: 'flex-start' },
   propertyTitle: { flex: 1, color: palette.ink, fontSize: 19, lineHeight: 26, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.2 },
   locationLine: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  locationIcon: { marginRight: 5 },
   locationText: { color: palette.muted, fontSize: 12, flex: 1 },
   cardFooter: { borderTopWidth: 1, borderTopColor: palette.line, marginTop: 15, paddingTop: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   priceCaption: { color: '#7D8981', fontSize: 9, fontWeight: '600', letterSpacing: 1.2 },
   price: { color: palette.greenDark, fontSize: 18, fontWeight: '700', marginTop: 5 },
+  viewDetailsAction: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   viewDetailsText: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 1.1 },
   stateContainer: { minHeight: 250, paddingHorizontal: 32, alignItems: 'center', justifyContent: 'center' },
   stateIconWrap: { width: 48, height: 48, borderRadius: 16, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center', marginBottom: 13 },
   stateIcon: { color: palette.green, fontSize: 23, fontWeight: '700' },
   stateTitle: { color: palette.ink, fontSize: 17, fontWeight: '800', textAlign: 'center', marginTop: 13 },
   stateText: { color: palette.muted, fontSize: 12, lineHeight: 19, textAlign: 'center', marginTop: 7 },
-  retryButton: { backgroundColor: palette.green, paddingHorizontal: 22, paddingVertical: 11, borderRadius: 9, marginTop: 18 },
+  retryButton: { backgroundColor: palette.green, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 22, paddingVertical: 11, borderRadius: 9, marginTop: 18 },
   retryText: { color: palette.white, fontSize: 12, fontWeight: '800' },
   detailTopBar: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.line },
-  backButton: { width: 35, height: 35, borderRadius: 11, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center' },
-  backButtonText: { color: palette.green, fontSize: 11, fontWeight: '700' },
+  detailBackButton: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 9, backgroundColor: palette.green, paddingHorizontal: 17, paddingVertical: 13, marginTop: 25 },
+  detailBackButtonText: { color: palette.white, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
   detailTopTitle: { color: palette.ink, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
-  topBarSpacer: { width: 35 },
   detailScroll: { paddingBottom: 35 },
   detailHero: { position: 'relative' },
   detailImage: { width: '100%', height: 275, backgroundColor: '#E8EDE9' },
