@@ -270,9 +270,9 @@ export default function App() {
 
                       </View>
                       <View style={styles.heroCopy}>
-                        <Text style={styles.heroEyebrow}>PROPERTY MANAGEMENT, MADE SIMPLE</Text>
-                        <Text style={styles.heading}>Find a place{ '\\n' }that feels like <Text style={styles.headingAccent}>yours.</Text></Text>
-                        <Text style={styles.subheading}>Explore homes and spaces selected for the way you want to live.</Text>
+                        <Text style={styles.heroEyebrow}>A PLACE TO CALL YOUR OWN</Text>
+                        <Text style={styles.heading}>Find a place{'\n'}that feels like{'\n'}<Text style={styles.headingAccent}>yours.</Text></Text>
+                        <Text style={styles.subheading}>Explore properties selected for the way you want to live.</Text>
                         <Pressable style={({ pressed }) => [styles.heroAction, pressed && styles.actionPressed]} onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}>
                           <Text style={styles.heroActionText}>EXPLORE PROPERTIES</Text>
                           <Ionicons name="arrow-forward" size={15} color={palette.green} />
@@ -356,8 +356,8 @@ const styles = StyleSheet.create({
   bottomNavigationIndicatorActive: { backgroundColor: palette.green },
   heroBanner: { height: 410, width: '100%', backgroundColor: palette.green },
   heroBannerImage: { resizeMode: 'cover' },
-  heroShade: { flex: 1, backgroundColor: 'transparent', paddingHorizontal: 23, paddingTop: 22, paddingBottom: 34, justifyContent: 'space-between' },
-  heroCopy: { maxWidth: 340, paddingBottom: 4 },
+  heroShade: { flex: 1, backgroundColor: 'rgba(36,92,70,0.48)', paddingHorizontal: 24, paddingTop: 25, paddingBottom: 30, justifyContent: 'space-between' },
+  heroCopy: { maxWidth: 340, paddingBottom: 2 },
   searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 19, paddingBottom: 17 },
   searchHeadingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   searchLabel: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.4 },
@@ -375,12 +375,12 @@ const styles = StyleSheet.create({
   heroActionText: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   navigationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
-  brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
-  brandCaption: { color: palette.white, fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
-  heroEyebrow: { color: palette.white, fontSize: 9, fontWeight: '700', letterSpacing: 2.1, marginTop: 0 },
-  heading: { color: palette.white, fontSize: 38, lineHeight: 47, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.8, marginTop: 13 },
+  brandName: { color: palette.white, fontSize: 18, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.4 },
+  brandCaption: { color: palette.white, fontSize: 8, fontWeight: '700', letterSpacing: 1.8, marginTop: 5 },
+  heroEyebrow: { color: palette.white, fontSize: 9, fontWeight: '800', letterSpacing: 1.8, marginTop: 0, marginBottom: 2 },
+  heading: { color: palette.white, fontSize: 35, lineHeight: 42, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.7, marginTop: 10 },
   headingAccent: { color: palette.white, fontStyle: 'italic' },
-  subheading: { color: palette.white, fontSize: 14, lineHeight: 23, marginTop: 13, maxWidth: 310 },
+  subheading: { color: palette.white, fontSize: 13, lineHeight: 20, marginTop: 11, maxWidth: 285, fontWeight: '500' },
   searchBox: { height: 52, borderBottomWidth: 1, borderBottomColor: palette.canvas, backgroundColor: palette.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 2, marginTop: 25 },
   searchIcon: { marginRight: 10 },
   searchInput: { flex: 1, color: palette.green, fontSize: 14, paddingVertical: 0 },
