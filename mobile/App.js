@@ -213,7 +213,7 @@ export default function App() {
           value={search}
           onChangeText={setSearch}
           placeholder="Search by title, location or description"
-          placeholderTextColor="#929D95"
+          placeholderTextColor={palette.green}
           style={styles.searchInput}
           returnKeyType="search"
           autoCapitalize="none"
