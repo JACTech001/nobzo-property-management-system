@@ -12,6 +12,14 @@ const palette = {
   canvas: '#F5F7F4'
 };
 
+const heroSlides = [
+  { image: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1800&q=85', label: 'Contemporary architecture' },
+  { image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85', label: 'Distinctive city buildings' },
+  { image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1800&q=85', label: 'Modern residential living' },
+  { image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85', label: 'Refined interior spaces' },
+  { image: 'https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&fit=crop&w=1800&q=85', label: 'Beautiful homes' }
+];
+
 const formatPrice = (value) => {
   const amount = Number(value);
   return Number.isFinite(amount)
@@ -156,7 +164,15 @@ export default function App() {
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('home');
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const listRef = useRef(null);
+
+  useEffect(() => {
+    const slideTimer = setInterval(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 5500);
+    return () => clearInterval(slideTimer);
+  }, []);
 
   const loadProperties = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -255,7 +271,7 @@ export default function App() {
               activeTab === 'home' ? (
                 <View>
                   <ImageBackground
-                    source={{ uri: 'https://images.unsplash.com/photo-1723110994499-df46435aa4b3?auto=format&fit=crop&fm=jpg&q=85&w=1800' }}
+                    source={{ uri: heroSlides[activeHeroSlide].image }}
                     style={styles.heroBanner}
                     imageStyle={styles.heroBannerImage}
                   >
@@ -276,6 +292,36 @@ export default function App() {
                         <Pressable style={({ pressed }) => [styles.heroAction, pressed && styles.actionPressed]} onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}>
                           <Text style={styles.heroActionText}>EXPLORE PROPERTIES</Text>
                           <Ionicons name="arrow-forward" size={15} color={palette.green} />
+                        </Pressable>
+                      </View>
+                      <View style={styles.heroSlideControls}>
+                        <Pressable
+                          onPress={() => setActiveHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length)}
+                          style={styles.heroSlideArrow}
+                          accessibilityRole="button"
+                          accessibilityLabel="Previous banner image"
+                        >
+                          <Ionicons name="chevron-back" size={17} color={palette.green} />
+                        </Pressable>
+                        <View style={styles.heroSlideDots}>
+                          {heroSlides.map((slide, index) => (
+                            <Pressable
+                              key={slide.image}
+                              onPress={() => setActiveHeroSlide(index)}
+                              style={[styles.heroSlideDot, activeHeroSlide === index && styles.heroSlideDotActive]}
+                              accessibilityRole="button"
+                              accessibilityLabel={`Show banner image ${index + 1}: ${slide.label}`}
+                              accessibilityState={{ selected: activeHeroSlide === index }}
+                            />
+                          ))}
+                        </View>
+                        <Pressable
+                          onPress={() => setActiveHeroSlide((current) => (current + 1) % heroSlides.length)}
+                          style={styles.heroSlideArrow}
+                          accessibilityRole="button"
+                          accessibilityLabel="Next banner image"
+                        >
+                          <Ionicons name="chevron-forward" size={17} color={palette.green} />
                         </Pressable>
                       </View>
                     </View>
@@ -358,6 +404,11 @@ const styles = StyleSheet.create({
   heroBannerImage: { resizeMode: 'cover' },
   heroShade: { flex: 1, backgroundColor: 'transparent', paddingHorizontal: 24, paddingTop: 25, paddingBottom: 30, justifyContent: 'space-between' },
   heroCopy: { maxWidth: 340, paddingBottom: 2 },
+  heroSlideControls: { position: 'absolute', right: 18, bottom: 16, flexDirection: 'row', alignItems: 'center', gap: 9 },
+  heroSlideArrow: { width: 31, height: 31, borderRadius: 16, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
+  heroSlideDots: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 2 },
+  heroSlideDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: palette.white, opacity: 0.65 },
+  heroSlideDotActive: { width: 18, opacity: 1, backgroundColor: palette.white },
   searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 19, paddingBottom: 17 },
   searchHeadingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   searchLabel: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.4 },
