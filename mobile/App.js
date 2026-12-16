@@ -27,7 +27,6 @@ const formatPrice = (value) => {
 function LocationLine({ location, light = false }) {
   return (
     <View style={styles.locationLine}>
-      <Text style={[styles.locationPin, light && styles.lightText]}>⌖</Text>
       <Text style={[styles.locationText, light && styles.lightText]} numberOfLines={1}>{location}</Text>
     </View>
   );
@@ -51,9 +50,6 @@ function PropertyCard({ property, onPress, index }) {
             <Text style={styles.placeholderText}>Image coming soon</Text>
           </View>
         )}
-        <View style={styles.imageTag}>
-          <Text style={styles.imageTagText}>PROPERTY</Text>
-        </View>
         <View style={styles.imageCount}>
           <Text style={styles.imageCountText}>{property.images?.length || 0} photos</Text>
         </View>
@@ -61,7 +57,6 @@ function PropertyCard({ property, onPress, index }) {
       <View style={styles.cardBody}>
         <View style={styles.cardTitleRow}>
           <Text style={styles.propertyTitle} numberOfLines={2}>{property.title}</Text>
-          <Text style={styles.cardArrow}>↗</Text>
         </View>
         <LocationLine location={property.location} />
         <View style={styles.cardFooter}>
@@ -69,9 +64,7 @@ function PropertyCard({ property, onPress, index }) {
             <Text style={styles.priceCaption}>LISTING PRICE</Text>
             <Text style={styles.price}>{formatPrice(property.price)}</Text>
           </View>
-          <View style={styles.viewDetails}>
-            <Text style={styles.viewDetailsText}>View details</Text>
-          </View>
+          <Text style={styles.viewDetailsText}>VIEW PROPERTY</Text>
         </View>
       </View>
     </Pressable>
@@ -102,9 +95,6 @@ function PropertyDetails({ property, onBack }) {
               <Text style={styles.placeholderText}>No property image available</Text>
             </View>
           )}
-          <View style={styles.detailImageLabel}>
-            <Text style={styles.detailImageLabelText}>NOBZO VERSE LISTING</Text>
-          </View>
         </View>
         {images.length > 1 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.thumbnails}>
@@ -223,18 +213,15 @@ export default function App() {
               <View>
                 <View style={styles.header}>
                   <View style={styles.brandRow}>
-                    <View style={styles.brandMark}><Text style={styles.brandMarkText}>N</Text></View>
                     <View>
                       <Text style={styles.brandName}>NOBZO VERSE</Text>
                       <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
                     </View>
-                    <View style={styles.headerStatus}><View style={styles.statusDot} /><Text style={styles.headerStatusText}>EXPLORE</Text></View>
                   </View>
-                  <Text style={styles.heroEyebrow}>FIND A PLACE TO CALL HOME</Text>
-                  <Text style={styles.heading}>Spaces that feel{ '\n' }like <Text style={styles.headingAccent}>your own.</Text></Text>
-                  <Text style={styles.subheading}>Discover properties selected to fit the way you want to live.</Text>
+                  <Text style={styles.heroEyebrow}>PROPERTY COLLECTION</Text>
+                  <Text style={styles.heading}>Find a place{ '\n' }to call <Text style={styles.headingAccent}>home.</Text></Text>
+                  <Text style={styles.subheading}>Explore homes and spaces available across our property portfolio.</Text>
                   <View style={styles.searchBox}>
-                    <Text style={styles.searchIcon}>⌕</Text>
                     <TextInput
                       value={search}
                       onChangeText={setSearch}
@@ -286,26 +273,20 @@ const styles = StyleSheet.create({
   listContent: { paddingBottom: 30 },
   header: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 18, paddingBottom: 26, borderBottomLeftRadius: 26, borderBottomRightRadius: 26 },
   brandRow: { flexDirection: 'row', alignItems: 'center' },
-  brandMark: { width: 39, height: 39, borderRadius: 12, backgroundColor: palette.green, alignItems: 'center', justifyContent: 'center', marginRight: 11 },
-  brandMarkText: { color: palette.white, fontSize: 21, fontWeight: '800' },
-  brandName: { color: palette.ink, fontSize: 13, fontWeight: '900', letterSpacing: 1.5 },
-  brandCaption: { color: palette.muted, fontSize: 8, fontWeight: '700', letterSpacing: 1.2, marginTop: 3 },
-  headerStatus: { marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', backgroundColor: palette.soft, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20 },
-  statusDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#4C936C', marginRight: 6 },
-  headerStatusText: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
-  heroEyebrow: { color: palette.green, fontSize: 9, fontWeight: '900', letterSpacing: 1.8, marginTop: 31 },
-  heading: { color: palette.ink, fontSize: 34, lineHeight: 39, fontWeight: '800', letterSpacing: -1.2, marginTop: 9 },
-  headingAccent: { color: palette.green },
-  subheading: { color: palette.muted, fontSize: 13, lineHeight: 20, marginTop: 10, maxWidth: 300 },
-  searchBox: { height: 51, borderWidth: 1, borderColor: palette.line, borderRadius: 13, backgroundColor: '#FAFBFA', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, marginTop: 23 },
-  searchIcon: { color: palette.green, fontSize: 25, marginRight: 10 },
-  searchInput: { flex: 1, color: palette.ink, fontSize: 13, paddingVertical: 0 },
+  brandName: { color: palette.ink, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
+  brandCaption: { color: palette.muted, fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
+  heroEyebrow: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 2, marginTop: 43 },
+  heading: { color: palette.ink, fontSize: 37, lineHeight: 45, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.8, marginTop: 12 },
+  headingAccent: { color: palette.green, fontStyle: 'italic' },
+  subheading: { color: palette.muted, fontSize: 14, lineHeight: 23, marginTop: 12, maxWidth: 310 },
+  searchBox: { height: 52, borderBottomWidth: 1, borderBottomColor: '#D9E0DA', backgroundColor: palette.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 2, marginTop: 25 },
+  searchInput: { flex: 1, color: palette.ink, fontSize: 14, paddingVertical: 0 },
   sectionHeader: { paddingHorizontal: 22, paddingTop: 25, paddingBottom: 15, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  sectionEyebrow: { color: palette.muted, fontSize: 8, fontWeight: '900', letterSpacing: 1.5 },
-  sectionTitle: { color: palette.ink, fontSize: 21, fontWeight: '800', marginTop: 5, letterSpacing: -0.4 },
+  sectionEyebrow: { color: palette.muted, fontSize: 9, fontWeight: '600', letterSpacing: 1.7 },
+  sectionTitle: { color: palette.ink, fontSize: 23, fontFamily: 'Georgia', fontWeight: 'normal', marginTop: 6, letterSpacing: -0.3 },
   countPill: { backgroundColor: palette.soft, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7, marginBottom: 2 },
   countText: { color: palette.green, fontSize: 8, fontWeight: '900', letterSpacing: 0.7 },
-  card: { marginHorizontal: 18, marginBottom: 17, backgroundColor: palette.white, borderRadius: 17, overflow: 'hidden', borderWidth: 1, borderColor: palette.line },
+  card: { marginHorizontal: 18, marginBottom: 25, backgroundColor: palette.white, overflow: 'hidden' },
   cardPressed: { opacity: 0.92, transform: [{ scale: 0.995 }] },
   cardImageWrap: { position: 'relative' },
   cardImage: { width: '100%', height: 205, backgroundColor: '#E8EDE9' },
@@ -318,16 +299,13 @@ const styles = StyleSheet.create({
   imageCountText: { color: palette.white, fontSize: 9, fontWeight: '700' },
   cardBody: { paddingHorizontal: 16, paddingTop: 15, paddingBottom: 16 },
   cardTitleRow: { flexDirection: 'row', alignItems: 'flex-start' },
-  propertyTitle: { flex: 1, color: palette.ink, fontSize: 16, lineHeight: 22, fontWeight: '800', letterSpacing: -0.2 },
-  cardArrow: { color: palette.green, fontSize: 19, marginLeft: 8, marginTop: -2 },
+  propertyTitle: { flex: 1, color: palette.ink, fontSize: 19, lineHeight: 26, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.2 },
   locationLine: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  locationPin: { color: palette.green, fontSize: 16, marginRight: 6 },
   locationText: { color: palette.muted, fontSize: 12, flex: 1 },
   cardFooter: { borderTopWidth: 1, borderTopColor: palette.line, marginTop: 15, paddingTop: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  priceCaption: { color: '#929D95', fontSize: 8, fontWeight: '900', letterSpacing: 1 },
-  price: { color: palette.greenDark, fontSize: 17, fontWeight: '900', marginTop: 4 },
-  viewDetails: { backgroundColor: palette.soft, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 8 },
-  viewDetailsText: { color: palette.green, fontSize: 10, fontWeight: '800' },
+  priceCaption: { color: '#7D8981', fontSize: 9, fontWeight: '600', letterSpacing: 1.2 },
+  price: { color: palette.greenDark, fontSize: 18, fontWeight: '700', marginTop: 5 },
+  viewDetailsText: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 1.1 },
   stateContainer: { minHeight: 250, paddingHorizontal: 32, alignItems: 'center', justifyContent: 'center' },
   stateIconWrap: { width: 48, height: 48, borderRadius: 16, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center', marginBottom: 13 },
   stateIcon: { color: palette.green, fontSize: 23, fontWeight: '700' },
@@ -350,14 +328,14 @@ const styles = StyleSheet.create({
   thumbnailActive: { borderColor: palette.green },
   detailBody: { paddingHorizontal: 21, paddingTop: 23 },
   detailEyebrow: { color: palette.green, fontSize: 9, fontWeight: '900', letterSpacing: 1.5 },
-  detailTitle: { color: palette.ink, fontSize: 26, lineHeight: 33, fontWeight: '900', letterSpacing: -0.8, marginTop: 8 },
+  detailTitle: { color: palette.ink, fontSize: 29, lineHeight: 37, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.5, marginTop: 9 },
   detailPricePanel: { backgroundColor: palette.white, borderWidth: 1, borderColor: palette.line, borderRadius: 13, padding: 16, marginTop: 20 },
   detailPriceCaption: { color: palette.muted, fontSize: 9, fontWeight: '900', letterSpacing: 1.2 },
   detailPrice: { color: palette.green, fontSize: 25, fontWeight: '900', marginTop: 5 },
   sectionDivider: { height: 1, backgroundColor: palette.line, marginTop: 24 },
-  sectionHeading: { color: palette.ink, fontSize: 17, fontWeight: '900', marginTop: 22, marginBottom: 9 },
+  sectionHeading: { color: palette.ink, fontSize: 21, fontFamily: 'Georgia', fontWeight: 'normal', marginTop: 22, marginBottom: 10 },
   description: { color: '#58645C', fontSize: 14, lineHeight: 23 },
-  infoNote: { backgroundColor: palette.soft, borderRadius: 13, padding: 16, marginTop: 25 },
+  infoNote: { backgroundColor: palette.soft, padding: 18, marginTop: 25 },
   infoNoteTitle: { color: palette.greenDark, fontSize: 13, fontWeight: '900' },
   infoNoteText: { color: '#5F7065', fontSize: 12, lineHeight: 19, marginTop: 6 },
   inlineLoading: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 22, paddingBottom: 12 },
