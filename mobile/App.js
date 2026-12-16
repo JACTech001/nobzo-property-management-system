@@ -87,6 +87,10 @@ function PropertyDetails({ property, onBack }) {
     <View style={styles.screen}>
       <View style={styles.detailTopBar}>
         <Text style={styles.detailTopTitle}>PROPERTY DETAILS</Text>
+        <Pressable onPress={onBack} style={({ pressed }) => [styles.detailTopBackButton, pressed && styles.actionPressed]} accessibilityRole="button" accessibilityLabel="Back to properties">
+          <Text style={styles.detailTopBackText}>BACK</Text>
+          <Ionicons name="arrow-forward" size={15} color={palette.green} />
+        </Pressable>
       </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.detailScroll}>
         <View style={styles.detailHero}>
@@ -121,10 +125,6 @@ function PropertyDetails({ property, onBack }) {
             <Text style={styles.infoNoteTitle}>Interested in this property?</Text>
             <Text style={styles.infoNoteText}>Contact the property management team for further information and viewing arrangements.</Text>
           </View>
-          <Pressable onPress={onBack} style={({ pressed }) => [styles.detailBackButton, pressed && styles.actionPressed]} accessibilityRole="button">
-            <Ionicons name="arrow-back" size={16} color={palette.white} />
-            <Text style={styles.detailBackButtonText}>BACK TO PROPERTIES</Text>
-          </Pressable>
         </View>
       </ScrollView>
     </View>
@@ -522,8 +522,8 @@ const styles = StyleSheet.create({
   retryButton: { backgroundColor: palette.green, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 23, paddingVertical: 13, minHeight: 46, borderRadius: 10, marginTop: 18, elevation: 2 },
   retryText: { color: palette.white, fontSize: 12, fontWeight: '800' },
   detailTopBar: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.canvas },
-  detailBackButton: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, backgroundColor: palette.green, paddingHorizontal: 19, paddingVertical: 14, minHeight: 48, borderRadius: 10, marginTop: 25, elevation: 2 },
-  detailBackButtonText: { color: palette.white, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  detailTopBackButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, backgroundColor: 'transparent' },
+  detailTopBackText: { color: palette.green, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
   detailTopTitle: { color: palette.green, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
   detailScroll: { paddingBottom: 35 },
   detailHero: { position: 'relative' },
