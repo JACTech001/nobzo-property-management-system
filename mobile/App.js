@@ -255,7 +255,7 @@ export default function App() {
               activeTab === 'home' ? (
                 <View>
                   <ImageBackground
-                    source={{ uri: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=85' }}
+                    source={{ uri: 'https://images.unsplash.com/photo-1723110994499-df46435aa4b3?auto=format&fit=crop&fm=jpg&q=85&w=1800' }}
                     style={styles.heroBanner}
                     imageStyle={styles.heroBannerImage}
                   >
