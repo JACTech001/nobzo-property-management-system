@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator, FlatList, Image, ImageBackground, Pressable, RefreshControl,
   SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View
@@ -154,6 +154,7 @@ export default function App() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const listRef = useRef(null);
 
   const loadProperties = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -201,6 +202,7 @@ export default function App() {
       ) : (
         <View style={styles.screen}>
           <FlatList
+            ref={listRef}
             data={filteredProperties}
             keyExtractor={(item) => item.id}
             renderItem={({ item, index }) => (
@@ -215,10 +217,30 @@ export default function App() {
                     imageStyle={styles.heroBannerImage}
                   >
                     <View style={styles.heroShade}>
-                      <View style={styles.brandRow}>
-                        <View>
-                          <Text style={styles.brandName}>NOBZO VERSE</Text>
-                          <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
+                      <View style={styles.navigationRow}>
+                        <View style={styles.brandRow}>
+                          <View>
+                            <Text style={styles.brandName}>NOBZO VERSE</Text>
+                            <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
+                          </View>
+                        </View>
+                        <View style={styles.navigationLinks}>
+                          <Pressable
+                            onPress={() => listRef.current?.scrollToOffset({ offset: 0, animated: true })}
+                            style={styles.navigationButton}
+                            accessibilityRole="button"
+                            accessibilityLabel="Go to home"
+                          >
+                            <Text style={styles.navigationText}>Home</Text>
+                          </Pressable>
+                          <Pressable
+                            onPress={() => listRef.current?.scrollToOffset({ offset: 510, animated: true })}
+                            style={[styles.navigationButton, styles.navigationButtonActive]}
+                            accessibilityRole="button"
+                            accessibilityLabel="Browse properties"
+                          >
+                            <Text style={styles.navigationText}>Properties</Text>
+                          </Pressable>
                         </View>
                       </View>
                       <View style={styles.heroCopy}>
@@ -285,7 +307,12 @@ const styles = StyleSheet.create({
   heroShade: { flex: 1, backgroundColor: 'rgba(12, 22, 17, 0.43)', paddingHorizontal: 23, paddingTop: 22, paddingBottom: 34, justifyContent: 'space-between' },
   heroCopy: { maxWidth: 340, paddingBottom: 4 },
   searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 8, paddingBottom: 18 },
-  brandRow: { flexDirection: 'row', alignItems: 'center' },
+  navigationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  brandRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+  navigationLinks: { flexDirection: 'row', alignItems: 'center', marginLeft: 8 },
+  navigationButton: { paddingVertical: 9, paddingHorizontal: 9 },
+  navigationButtonActive: { borderBottomWidth: 1, borderBottomColor: '#E0CBAA' },
+  navigationText: { color: palette.white, fontSize: 11, fontWeight: '600' },
   brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
   brandCaption: { color: 'rgba(255,255,255,0.82)', fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
   heroEyebrow: { color: '#E0CBAA', fontSize: 9, fontWeight: '700', letterSpacing: 2.1, marginTop: 0 },
