@@ -141,9 +141,11 @@ function StateView({ loading, error, empty, onRetry }) {
         </>
       ) : (
         <>
+          <Ionicons name={error ? 'alert-circle-outline' : 'home-outline'} size={32} color={palette.green} />
           <Text style={styles.stateTitle}>{error ? 'We couldn’t load listings' : 'No properties just yet'}</Text>
           <Text style={styles.stateText}>{error || 'New property listings will appear here when they become available.'}</Text>
           <Pressable style={styles.retryButton} onPress={onRetry}>
+            <Ionicons name="refresh" size={15} color={palette.white} />
             <Text style={styles.retryText}>Try again</Text>
           </Pressable>
         </>
@@ -238,6 +240,7 @@ export default function App() {
                             accessibilityRole="button"
                             accessibilityLabel="Go to home"
                           >
+                            <Ionicons name="home-outline" size={14} color={palette.white} />
                             <Text style={styles.navigationText}>Home</Text>
                           </Pressable>
                           <Pressable
@@ -246,6 +249,7 @@ export default function App() {
                             accessibilityRole="button"
                             accessibilityLabel="Browse properties"
                           >
+                            <Ionicons name="business-outline" size={14} color={palette.white} />
                             <Text style={styles.navigationText}>Properties</Text>
                           </Pressable>
                         </View>
@@ -346,7 +350,7 @@ const styles = StyleSheet.create({
   navigationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
   navigationLinks: { flexDirection: 'row', alignItems: 'center', marginLeft: 8 },
-  navigationButton: { paddingVertical: 9, paddingHorizontal: 9 },
+  navigationButton: { paddingVertical: 9, paddingHorizontal: 9, flexDirection: 'row', alignItems: 'center', gap: 5 },
   navigationButtonActive: { borderBottomWidth: 1, borderBottomColor: '#E0CBAA' },
   navigationText: { color: palette.white, fontSize: 11, fontWeight: '600' },
   brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
