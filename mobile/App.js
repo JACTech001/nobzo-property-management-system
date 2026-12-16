@@ -4,7 +4,7 @@ import {
   SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { fetchProperties, fetchProperty } from './src/api/client';
+import { fetchProperties, fetchProperty, registerUser, loginUser } from './src/api/client';
 
 const palette = {
   green: '#245C46',
@@ -155,6 +155,47 @@ function StateView({ loading, error, empty, onRetry }) {
   );
 }
 
+function AuthScreen({ mode, setMode, onClose, onAuthenticated }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const submit = async () => {
+    setError('');
+    if (mode === 'register' && !name.trim()) return setError('Please enter your full name.');
+    if (!email.trim() || !password) return setError('Please enter your email and password.');
+    setBusy(true);
+    try {
+      const result = mode === 'register' ? await registerUser({ name: name.trim(), email: email.trim().toLowerCase(), password }) : await loginUser({ email: email.trim().toLowerCase(), password });
+      onAuthenticated(result);
+    } catch (err) {
+      const fields = err.response?.data?.errors;
+      setError(fields ? Object.values(fields).flat().join(' ') : (err.response?.data?.message || 'Unable to complete your request.'));
+    } finally { setBusy(false); }
+  };
+  return (
+    <SafeAreaView style={styles.authScreen}>
+      <StatusBar barStyle="dark-content" backgroundColor={palette.canvas} />
+      <View style={styles.authHeader}>
+        <Text style={styles.authBrand}>NOBZO VERSE</Text>
+        <Pressable onPress={onClose}><Ionicons name="close" size={24} color={palette.green} /></Pressable>
+      </View>
+      <ScrollView contentContainerStyle={styles.authContent} keyboardShouldPersistTaps="handled">
+        <Text style={styles.authEyebrow}>PROPERTY MANAGEMENT</Text>
+        <Text style={styles.authTitle}>{mode === 'register' ? 'Create your account' : 'Welcome back'}</Text>
+        <Text style={styles.authSubtitle}>{mode === 'register' ? 'Sign up to get started.' : 'Log in to your account.'}</Text>
+        {mode === 'register' && <View style={styles.authField}><Text style={styles.authLabel}>FULL NAME</Text><TextInput value={name} onChangeText={setName} placeholder="Full name" style={styles.authInput} autoCapitalize="words" /></View>}
+        <View style={styles.authField}><Text style={styles.authLabel}>EMAIL ADDRESS</Text><TextInput value={email} onChangeText={setEmail} placeholder="you@example.com" style={styles.authInput} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} /></View>
+        <View style={styles.authField}><Text style={styles.authLabel}>PASSWORD</Text><TextInput value={password} onChangeText={setPassword} placeholder="Password" style={styles.authInput} secureTextEntry autoCapitalize="none" /></View>
+        {!!error && <Text style={styles.authError}>{error}</Text>}
+        <Pressable disabled={busy} onPress={submit} style={styles.authSubmit}>{busy ? <ActivityIndicator color={palette.white} /> : <Text style={styles.authSubmitText}>{mode === 'register' ? 'CREATE ACCOUNT' : 'LOG IN'}</Text>}</Pressable>
+        <View style={styles.authSwitchRow}><Text style={styles.authSwitchText}>{mode === 'register' ? 'Already have an account?' : "Don't have an account?"}</Text><Pressable onPress={() => { setError(''); setMode(mode === 'register' ? 'login' : 'register'); }}><Text style={styles.authSwitchAction}>{mode === 'register' ? 'Log in' : 'Sign up'}</Text></Pressable></View>
+        <Text style={styles.authSecurityNote}>New accounts receive standard user access.</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
 export default function App() {
   const [properties, setProperties] = useState([]);
   const [selectedProperty, setSelectedProperty] = useState(null);
@@ -165,6 +206,8 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('home');
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [authMode, setAuthMode] = useState(null);
+  const [authUser, setAuthUser] = useState(null);
   const listRef = useRef(null);
 
   useEffect(() => {
@@ -256,7 +299,7 @@ export default function App() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor={palette.canvas} />
-      {selectedProperty ? (
+      {authMode ? <AuthScreen mode={authMode} setMode={setAuthMode} onClose={() => setAuthMode(null)} onAuthenticated={(result) => { setAuthUser({ ...result.user, token: result.token }); setAuthMode(null); }} /> : selectedProperty ? (
         <PropertyDetails property={selectedProperty} onBack={() => setSelectedProperty(null)} />
       ) : (
         <View style={styles.screen}>
@@ -283,7 +326,9 @@ export default function App() {
                             <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
                           </View>
                         </View>
-
+                        <View style={styles.authNavActions}>
+                          {authUser ? <><Text style={styles.authNavGreeting} numberOfLines={1}>{authUser.name}</Text><Pressable onPress={() => setAuthUser(null)} style={styles.authNavButton}><Text style={styles.authNavButtonText}>LOG OUT</Text></Pressable></> : <><Pressable onPress={() => setAuthMode('login')} style={styles.authNavButton}><Text style={styles.authNavButtonText}>LOG IN</Text></Pressable><Pressable onPress={() => setAuthMode('register')} style={styles.authNavPrimary}><Text style={styles.authNavPrimaryText}>SIGN UP</Text></Pressable></>}
+                        </View>
                       </View>
                       <View style={styles.heroCopy}>
                         <Text style={styles.heroEyebrow}>A PLACE TO CALL YOUR OWN</Text>
@@ -376,6 +421,29 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: palette.canvas },
+  authScreen: { flex: 1, backgroundColor: palette.canvas },
+  authHeader: { height: 62, paddingHorizontal: 22, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: palette.white },
+  authBrand: { color: palette.green, fontSize: 15, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2 },
+  authContent: { paddingHorizontal: 24, paddingTop: 48, paddingBottom: 50 },
+  authEyebrow: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.7 },
+  authTitle: { color: palette.green, fontSize: 30, fontFamily: 'Georgia', marginTop: 12 },
+  authSubtitle: { color: palette.green, fontSize: 13, lineHeight: 20, marginTop: 9, marginBottom: 27 },
+  authField: { marginBottom: 19 },
+  authLabel: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.2, marginBottom: 9 },
+  authInput: { height: 52, borderWidth: 1, borderColor: '#DCE5DE', borderRadius: 8, backgroundColor: palette.white, paddingHorizontal: 14, color: palette.green, fontSize: 14 },
+  authError: { color: '#A40000', fontSize: 12, lineHeight: 18, marginBottom: 14 },
+  authSubmit: { minHeight: 52, backgroundColor: palette.green, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginTop: 5 },
+  authSubmitText: { color: palette.white, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
+  authSwitchRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, marginTop: 24 },
+  authSwitchText: { color: palette.green, fontSize: 12 },
+  authSwitchAction: { color: palette.green, fontSize: 12, fontWeight: '900', textDecorationLine: 'underline' },
+  authSecurityNote: { color: palette.green, opacity: 0.75, fontSize: 10, textAlign: 'center', marginTop: 25 },
+  authNavActions: { flexDirection: 'row', alignItems: 'center', gap: 7, flexShrink: 0 },
+  authNavButton: { borderWidth: 1, borderColor: palette.white, borderRadius: 6, paddingHorizontal: 9, paddingVertical: 8 },
+  authNavButtonText: { color: palette.white, fontSize: 8, fontWeight: '900', letterSpacing: 0.5 },
+  authNavPrimary: { backgroundColor: palette.white, borderRadius: 6, paddingHorizontal: 9, paddingVertical: 9 },
+  authNavPrimaryText: { color: palette.green, fontSize: 8, fontWeight: '900', letterSpacing: 0.5 },
+  authNavGreeting: { color: palette.white, fontSize: 9, maxWidth: 65, fontWeight: '700' },
   screen: { flex: 1, backgroundColor: palette.canvas },
   listContent: { paddingBottom: 100 },
   bottomNavigation: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 66, backgroundColor: palette.white, borderTopWidth: 1, borderTopColor: palette.canvas, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingBottom: 5 },
