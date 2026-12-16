@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Image, Pressable, RefreshControl,
+  ActivityIndicator, FlatList, Image, ImageBackground, Pressable, RefreshControl,
   SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View
 } from 'react-native';
 import { fetchProperties, fetchProperty } from './src/api/client';
@@ -208,26 +208,38 @@ export default function App() {
             )}
             ListHeaderComponent={
               <View>
-                <View style={styles.header}>
-                  <View style={styles.brandRow}>
-                    <View>
-                      <Text style={styles.brandName}>NOBZO VERSE</Text>
-                      <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
+                <View>
+                  <ImageBackground
+                    source={properties[0]?.images?.[0] ? { uri: properties[0].images[0] } : undefined}
+                    style={styles.heroBanner}
+                    imageStyle={styles.heroBannerImage}
+                  >
+                    <View style={styles.heroShade}>
+                      <View style={styles.brandRow}>
+                        <View>
+                          <Text style={styles.brandName}>NOBZO VERSE</Text>
+                          <Text style={styles.brandCaption}>PROPERTY MANAGEMENT</Text>
+                        </View>
+                      </View>
+                      <View style={styles.heroCopy}>
+                        <Text style={styles.heroEyebrow}>A BETTER WAY TO FIND HOME</Text>
+                        <Text style={styles.heading}>Find a place{ '\n' }that feels like <Text style={styles.headingAccent}>yours.</Text></Text>
+                        <Text style={styles.subheading}>Thoughtfully presented properties for the way you want to live.</Text>
+                      </View>
                     </View>
-                  </View>
-                  <Text style={styles.heroEyebrow}>PROPERTY COLLECTION</Text>
-                  <Text style={styles.heading}>Find a place{ '\n' }to call <Text style={styles.headingAccent}>home.</Text></Text>
-                  <Text style={styles.subheading}>Explore homes and spaces available across our property portfolio.</Text>
-                  <View style={styles.searchBox}>
-                    <TextInput
-                      value={search}
-                      onChangeText={setSearch}
-                      placeholder="Search by property or location"
-                      placeholderTextColor="#929D95"
-                      style={styles.searchInput}
-                      returnKeyType="search"
-                      clearButtonMode="while-editing"
-                    />
+                  </ImageBackground>
+                  <View style={styles.searchArea}>
+                    <View style={styles.searchBox}>
+                      <TextInput
+                        value={search}
+                        onChangeText={setSearch}
+                        placeholder="Search by property or location"
+                        placeholderTextColor="#929D95"
+                        style={styles.searchInput}
+                        returnKeyType="search"
+                        clearButtonMode="while-editing"
+                      />
+                    </View>
                   </View>
                 </View>
                 <View style={styles.sectionHeader}>
@@ -268,14 +280,18 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: palette.canvas },
   screen: { flex: 1, backgroundColor: palette.canvas },
   listContent: { paddingBottom: 30 },
-  header: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 18, paddingBottom: 26, borderBottomLeftRadius: 26, borderBottomRightRadius: 26 },
+  heroBanner: { height: 410, width: '100%', backgroundColor: '#24372E' },
+  heroBannerImage: { resizeMode: 'cover' },
+  heroShade: { flex: 1, backgroundColor: 'rgba(12, 22, 17, 0.43)', paddingHorizontal: 23, paddingTop: 22, paddingBottom: 34, justifyContent: 'space-between' },
+  heroCopy: { maxWidth: 340, paddingBottom: 4 },
+  searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 8, paddingBottom: 18 },
   brandRow: { flexDirection: 'row', alignItems: 'center' },
-  brandName: { color: palette.ink, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
-  brandCaption: { color: palette.muted, fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
-  heroEyebrow: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 2, marginTop: 43 },
-  heading: { color: palette.ink, fontSize: 37, lineHeight: 45, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.8, marginTop: 12 },
-  headingAccent: { color: palette.green, fontStyle: 'italic' },
-  subheading: { color: palette.muted, fontSize: 14, lineHeight: 23, marginTop: 12, maxWidth: 310 },
+  brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
+  brandCaption: { color: 'rgba(255,255,255,0.82)', fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
+  heroEyebrow: { color: '#E0CBAA', fontSize: 9, fontWeight: '700', letterSpacing: 2.1, marginTop: 0 },
+  heading: { color: palette.white, fontSize: 38, lineHeight: 47, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.8, marginTop: 13 },
+  headingAccent: { color: '#E0CBAA', fontStyle: 'italic' },
+  subheading: { color: 'rgba(255,255,255,0.9)', fontSize: 14, lineHeight: 23, marginTop: 13, maxWidth: 310 },
   searchBox: { height: 52, borderBottomWidth: 1, borderBottomColor: '#D9E0DA', backgroundColor: palette.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 2, marginTop: 25 },
   searchInput: { flex: 1, color: palette.ink, fontSize: 14, paddingVertical: 0 },
   sectionHeader: { paddingHorizontal: 22, paddingTop: 25, paddingBottom: 15, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
