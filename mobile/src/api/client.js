@@ -7,7 +7,9 @@ export const api = axios.create({
 });
 
 export async function fetchProperties() {
-  const response = await api.get('/properties');
+  // The API defaults to 10 records; request up to its supported maximum
+  // so the mobile listing includes all currently seeded properties.
+  const response = await api.get('/properties', { params: { limit: 50 } });
   return response.data.data.properties;
 }
 
