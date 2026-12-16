@@ -308,7 +308,7 @@ export default function App() {
         <View style={styles.screen}>
           <FlatList
             ref={listRef}
-            data={filteredProperties}
+            data={activeTab === 'account' ? [] : filteredProperties}
             keyExtractor={(item) => item.id}
             renderItem={({ item, index }) => (
               <PropertyCard property={item} index={index} onPress={() => openProperty(item.id)} />
@@ -406,7 +406,7 @@ export default function App() {
               )
             }
             ListEmptyComponent={
-              loading || error ? (
+              activeTab === 'account' ? null : loading || error ? (
                 <StateView loading={loading} error={error} onRetry={() => loadProperties()} />
               ) : search.trim() ? (
                 <View style={styles.noResults}>
@@ -457,7 +457,7 @@ export default function App() {
               <View style={[styles.bottomNavigationIndicator, activeTab === 'account' && styles.bottomNavigationIndicatorActive]} />
             </Pressable>
           </View>
-          {!loading && !error && filteredProperties.length === 0 && properties.length > 0 && (
+          {activeTab !== 'account' && !loading && !error && filteredProperties.length === 0 && properties.length > 0 && (
             <View style={styles.searchEmpty}><Text style={styles.searchEmptyText}>No matches. Try another search.</Text></View>
           )}
         </View>
