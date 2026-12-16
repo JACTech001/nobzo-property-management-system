@@ -3,6 +3,7 @@ import {
   ActivityIndicator, FlatList, Image, ImageBackground, Pressable, RefreshControl,
   SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TextInput, View
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { fetchProperties, fetchProperty } from './src/api/client';
 
 const palette = {
@@ -27,6 +28,7 @@ const formatPrice = (value) => {
 function LocationLine({ location, light = false }) {
   return (
     <View style={styles.locationLine}>
+      <Ionicons name="location-outline" size={14} color={light ? palette.white : palette.muted} style={styles.locationIcon} />
       <Text style={[styles.locationText, light && styles.lightText]} numberOfLines={1}>{location}</Text>
     </View>
   );
@@ -50,6 +52,7 @@ function PropertyCard({ property, onPress, index }) {
           </View>
         )}
         <View style={styles.imageCount}>
+          <Ionicons name="images-outline" size={12} color={palette.white} />
           <Text style={styles.imageCountText}>{property.images?.length || 0} photos</Text>
         </View>
       </View>
@@ -63,7 +66,10 @@ function PropertyCard({ property, onPress, index }) {
             <Text style={styles.priceCaption}>LISTING PRICE</Text>
             <Text style={styles.price}>{formatPrice(property.price)}</Text>
           </View>
-          <Text style={styles.viewDetailsText}>VIEW PROPERTY</Text>
+          <View style={styles.viewDetailsAction}>
+            <Text style={styles.viewDetailsText}>VIEW PROPERTY</Text>
+            <Ionicons name="arrow-forward" size={14} color={palette.green} />
+          </View>
         </View>
       </View>
     </Pressable>
@@ -79,7 +85,7 @@ function PropertyDetails({ property, onBack }) {
     <View style={styles.screen}>
       <View style={styles.detailTopBar}>
         <Pressable onPress={onBack} style={styles.backButton} accessibilityRole="button">
-          <Text style={styles.backButtonText}>Back</Text>
+          <Ionicons name="chevron-back" size={21} color={palette.green} />
         </Pressable>
         <Text style={styles.detailTopTitle}>PROPERTY DETAILS</Text>
         <View style={styles.topBarSpacer} />
@@ -253,6 +259,7 @@ export default function App() {
                   </ImageBackground>
                   <View style={styles.searchArea}>
                     <View style={styles.searchBox}>
+                      <Ionicons name="search-outline" size={19} color={palette.muted} style={styles.searchIcon} />
                       <TextInput
                         value={search}
                         onChangeText={setSearch}
@@ -297,6 +304,7 @@ export default function App() {
               accessibilityRole="button"
               accessibilityState={{ selected: activeTab === 'home' }}
             >
+              <Ionicons name={activeTab === 'home' ? "home" : "home-outline"} size={21} color={activeTab === 'home' ? palette.greenDark : palette.muted} />
               <Text style={[styles.bottomNavigationText, activeTab === 'home' && styles.bottomNavigationTextActive]}>HOME</Text>
               <View style={[styles.bottomNavigationIndicator, activeTab === 'home' && styles.bottomNavigationIndicatorActive]} />
             </Pressable>
@@ -306,6 +314,7 @@ export default function App() {
               accessibilityRole="button"
               accessibilityState={{ selected: activeTab === 'properties' }}
             >
+              <Ionicons name={activeTab === 'properties' ? "business" : "business-outline"} size={21} color={activeTab === 'properties' ? palette.greenDark : palette.muted} />
               <Text style={[styles.bottomNavigationText, activeTab === 'properties' && styles.bottomNavigationTextActive]}>PROPERTIES</Text>
               <View style={[styles.bottomNavigationIndicator, activeTab === 'properties' && styles.bottomNavigationIndicatorActive]} />
             </Pressable>
@@ -324,7 +333,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.canvas },
   listContent: { paddingBottom: 100 },
   bottomNavigation: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 66, backgroundColor: palette.white, borderTopWidth: 1, borderTopColor: palette.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingBottom: 5 },
-  bottomNavigationItem: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'center' },
+  bottomNavigationItem: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'center', gap: 4 },
   bottomNavigationText: { color: palette.muted, fontSize: 10, fontWeight: '700', letterSpacing: 1.1 },
   bottomNavigationTextActive: { color: palette.greenDark },
   bottomNavigationIndicator: { width: 20, height: 2, backgroundColor: 'transparent', marginTop: 7 },
@@ -347,6 +356,7 @@ const styles = StyleSheet.create({
   headingAccent: { color: '#E0CBAA', fontStyle: 'italic' },
   subheading: { color: 'rgba(255,255,255,0.9)', fontSize: 14, lineHeight: 23, marginTop: 13, maxWidth: 310 },
   searchBox: { height: 52, borderBottomWidth: 1, borderBottomColor: '#D9E0DA', backgroundColor: palette.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 2, marginTop: 25 },
+  searchIcon: { marginRight: 10 },
   searchInput: { flex: 1, color: palette.ink, fontSize: 14, paddingVertical: 0 },
   sectionHeader: { paddingHorizontal: 22, paddingTop: 25, paddingBottom: 15, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   sectionEyebrow: { color: palette.muted, fontSize: 9, fontWeight: '600', letterSpacing: 1.7 },
@@ -362,27 +372,29 @@ const styles = StyleSheet.create({
   placeholderText: { color: palette.muted, fontSize: 12 },
   imageTag: { position: 'absolute', top: 13, left: 13, backgroundColor: 'rgba(255,255,255,0.94)', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 6 },
   imageTagText: { color: palette.green, fontSize: 8, fontWeight: '900', letterSpacing: 1 },
-  imageCount: { position: 'absolute', right: 12, bottom: 12, backgroundColor: 'rgba(23,33,29,0.72)', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 6 },
+  imageCount: { position: 'absolute', right: 12, bottom: 12, backgroundColor: 'rgba(23,33,29,0.72)', borderRadius: 6, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
   imageCountText: { color: palette.white, fontSize: 9, fontWeight: '700' },
   cardBody: { paddingHorizontal: 16, paddingTop: 15, paddingBottom: 16 },
   cardTitleRow: { flexDirection: 'row', alignItems: 'flex-start' },
   propertyTitle: { flex: 1, color: palette.ink, fontSize: 19, lineHeight: 26, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.2 },
   locationLine: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
+  locationIcon: { marginRight: 5 },
   locationText: { color: palette.muted, fontSize: 12, flex: 1 },
   cardFooter: { borderTopWidth: 1, borderTopColor: palette.line, marginTop: 15, paddingTop: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   priceCaption: { color: '#7D8981', fontSize: 9, fontWeight: '600', letterSpacing: 1.2 },
   price: { color: palette.greenDark, fontSize: 18, fontWeight: '700', marginTop: 5 },
+  viewDetailsAction: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   viewDetailsText: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 1.1 },
   stateContainer: { minHeight: 250, paddingHorizontal: 32, alignItems: 'center', justifyContent: 'center' },
   stateIconWrap: { width: 48, height: 48, borderRadius: 16, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center', marginBottom: 13 },
   stateIcon: { color: palette.green, fontSize: 23, fontWeight: '700' },
   stateTitle: { color: palette.ink, fontSize: 17, fontWeight: '800', textAlign: 'center', marginTop: 13 },
   stateText: { color: palette.muted, fontSize: 12, lineHeight: 19, textAlign: 'center', marginTop: 7 },
-  retryButton: { backgroundColor: palette.green, paddingHorizontal: 22, paddingVertical: 11, borderRadius: 9, marginTop: 18 },
+  retryButton: { backgroundColor: palette.green, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 22, paddingVertical: 11, borderRadius: 9, marginTop: 18 },
   retryText: { color: palette.white, fontSize: 12, fontWeight: '800' },
   detailTopBar: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.line },
   backButton: { width: 35, height: 35, borderRadius: 11, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center' },
-  backButtonText: { color: palette.green, fontSize: 11, fontWeight: '700' },
+
   detailTopTitle: { color: palette.ink, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
   topBarSpacer: { width: 35 },
   detailScroll: { paddingBottom: 35 },
