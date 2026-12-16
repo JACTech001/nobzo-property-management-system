@@ -46,7 +46,6 @@ function PropertyCard({ property, onPress, index }) {
           <Image source={{ uri: cover }} style={styles.cardImage} resizeMode="cover" />
         ) : (
           <View style={[styles.cardImage, styles.imagePlaceholder]}>
-            <Text style={styles.placeholderIcon}>⌂</Text>
             <Text style={styles.placeholderText}>Image coming soon</Text>
           </View>
         )}
@@ -80,7 +79,7 @@ function PropertyDetails({ property, onBack }) {
     <View style={styles.screen}>
       <View style={styles.detailTopBar}>
         <Pressable onPress={onBack} style={styles.backButton} accessibilityRole="button">
-          <Text style={styles.backButtonText}>‹</Text>
+          <Text style={styles.backButtonText}>Back</Text>
         </Pressable>
         <Text style={styles.detailTopTitle}>PROPERTY DETAILS</Text>
         <View style={styles.topBarSpacer} />
@@ -91,8 +90,7 @@ function PropertyDetails({ property, onBack }) {
             <Image source={{ uri: images[activeImage] || images[0] }} style={styles.detailImage} resizeMode="cover" />
           ) : (
             <View style={[styles.detailImage, styles.imagePlaceholder]}>
-              <Text style={styles.placeholderIcon}>⌂</Text>
-              <Text style={styles.placeholderText}>No property image available</Text>
+                  <Text style={styles.placeholderText}>No property image available</Text>
             </View>
           )}
         </View>
@@ -137,7 +135,6 @@ function StateView({ loading, error, empty, onRetry }) {
         </>
       ) : (
         <>
-          <View style={styles.stateIconWrap}><Text style={styles.stateIcon}>{error ? '!' : '⌂'}</Text></View>
           <Text style={styles.stateTitle}>{error ? 'We couldn’t load listings' : 'No properties just yet'}</Text>
           <Text style={styles.stateText}>{error || 'New property listings will appear here when they become available.'}</Text>
           <Pressable style={styles.retryButton} onPress={onRetry}>
@@ -315,7 +312,7 @@ const styles = StyleSheet.create({
   retryText: { color: palette.white, fontSize: 12, fontWeight: '800' },
   detailTopBar: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 17, backgroundColor: palette.white, borderBottomWidth: 1, borderBottomColor: palette.line },
   backButton: { width: 35, height: 35, borderRadius: 11, backgroundColor: palette.soft, alignItems: 'center', justifyContent: 'center' },
-  backButtonText: { color: palette.green, fontSize: 26, lineHeight: 29 },
+  backButtonText: { color: palette.green, fontSize: 11, fontWeight: '700' },
   detailTopTitle: { color: palette.ink, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
   topBarSpacer: { width: 35 },
   detailScroll: { paddingBottom: 35 },
