@@ -154,7 +154,6 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
       {content}
-      {loading && selectedProperty === null && !properties.length ? null : null}
     </SafeAreaView>
   );
 }
