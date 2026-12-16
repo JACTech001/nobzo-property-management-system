@@ -255,7 +255,7 @@ export default function App() {
               activeTab === 'home' ? (
                 <View>
                   <ImageBackground
-                    source={{ uri: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=85' }}
+                    source={{ uri: 'https://images.unsplash.com/photo-1723110994499-df46435aa4b3?auto=format&fit=crop&fm=jpg&q=85&w=1800' }}
                     style={styles.heroBanner}
                     imageStyle={styles.heroBannerImage}
                   >
@@ -270,9 +270,9 @@ export default function App() {
 
                       </View>
                       <View style={styles.heroCopy}>
-                        <Text style={styles.heroEyebrow}>PROPERTY MANAGEMENT, MADE SIMPLE</Text>
-                        <Text style={styles.heading}>Find a place{ '\\n' }that feels like <Text style={styles.headingAccent}>yours.</Text></Text>
-                        <Text style={styles.subheading}>Explore homes and spaces selected for the way you want to live.</Text>
+                        <Text style={styles.heroEyebrow}>A PLACE TO CALL YOUR OWN</Text>
+                        <Text style={styles.heading}>Find a place{'\n'}that feels like{'\n'}<Text style={styles.headingAccent}>yours.</Text></Text>
+                        <Text style={styles.subheading}>Explore properties selected for the way you want to live.</Text>
                         <Pressable style={({ pressed }) => [styles.heroAction, pressed && styles.actionPressed]} onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}>
                           <Text style={styles.heroActionText}>EXPLORE PROPERTIES</Text>
                           <Ionicons name="arrow-forward" size={15} color={palette.green} />
@@ -356,8 +356,8 @@ const styles = StyleSheet.create({
   bottomNavigationIndicatorActive: { backgroundColor: palette.green },
   heroBanner: { height: 410, width: '100%', backgroundColor: palette.green },
   heroBannerImage: { resizeMode: 'cover' },
-  heroShade: { flex: 1, backgroundColor: palette.green, paddingHorizontal: 23, paddingTop: 22, paddingBottom: 34, justifyContent: 'space-between' },
-  heroCopy: { maxWidth: 340, paddingBottom: 4 },
+  heroShade: { flex: 1, backgroundColor: 'transparent', paddingHorizontal: 24, paddingTop: 25, paddingBottom: 30, justifyContent: 'space-between' },
+  heroCopy: { maxWidth: 340, paddingBottom: 2 },
   searchArea: { backgroundColor: palette.white, paddingHorizontal: 22, paddingTop: 19, paddingBottom: 17 },
   searchHeadingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   searchLabel: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1.4 },
@@ -371,16 +371,16 @@ const styles = StyleSheet.create({
   noResults: { minHeight: 220, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
   clearResultsButton: { marginTop: 17, paddingVertical: 12, paddingHorizontal: 18, backgroundColor: palette.canvas, borderRadius: 9, minHeight: 42, justifyContent: 'center' },
   clearResultsText: { color: palette.green, fontSize: 12, fontWeight: '700' },
-  heroAction: { alignSelf: 'flex-start', backgroundColor: palette.green, paddingHorizontal: 18, paddingVertical: 14, marginTop: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 9, minHeight: 48, elevation: 2 },
+  heroAction: { alignSelf: 'flex-start', backgroundColor: palette.white, paddingHorizontal: 18, paddingVertical: 14, marginTop: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 9, minHeight: 48, elevation: 2 },
   heroActionText: { color: palette.green, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   navigationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
-  brandName: { color: palette.white, fontSize: 19, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.2 },
-  brandCaption: { color: palette.white, fontSize: 8, fontWeight: '600', letterSpacing: 2.1, marginTop: 5 },
-  heroEyebrow: { color: palette.green, fontSize: 9, fontWeight: '700', letterSpacing: 2.1, marginTop: 0 },
-  heading: { color: palette.white, fontSize: 38, lineHeight: 47, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.8, marginTop: 13 },
-  headingAccent: { color: palette.green, fontStyle: 'italic' },
-  subheading: { color: palette.white, fontSize: 14, lineHeight: 23, marginTop: 13, maxWidth: 310 },
+  brandName: { color: palette.white, fontSize: 18, fontFamily: 'Georgia', fontWeight: 'bold', letterSpacing: 2.4, textShadowColor: 'rgba(0,0,0,0.75)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 },
+  brandCaption: { color: palette.white, fontSize: 8, fontWeight: '700', letterSpacing: 1.8, marginTop: 5, textShadowColor: 'rgba(0,0,0,0.75)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
+  heroEyebrow: { color: palette.white, fontSize: 9, fontWeight: '800', letterSpacing: 1.8, marginTop: 0, marginBottom: 2, textShadowColor: 'rgba(0,0,0,0.8)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 },
+  heading: { color: palette.white, fontSize: 35, lineHeight: 42, fontFamily: 'Georgia', fontWeight: 'normal', letterSpacing: -0.7, marginTop: 10, textShadowColor: 'rgba(0,0,0,0.85)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
+  headingAccent: { color: palette.white, fontStyle: 'italic' },
+  subheading: { color: palette.white, fontSize: 13, lineHeight: 20, marginTop: 11, maxWidth: 285, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.85)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 },
   searchBox: { height: 52, borderBottomWidth: 1, borderBottomColor: palette.canvas, backgroundColor: palette.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 2, marginTop: 25 },
   searchIcon: { marginRight: 10 },
   searchInput: { flex: 1, color: palette.green, fontSize: 14, paddingVertical: 0 },
