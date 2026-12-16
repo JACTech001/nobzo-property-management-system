@@ -295,14 +295,6 @@ export default function App() {
                         </Pressable>
                       </View>
                       <View style={styles.heroSlideControls}>
-                        <Pressable
-                          onPress={() => setActiveHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length)}
-                          style={styles.heroSlideArrow}
-                          accessibilityRole="button"
-                          accessibilityLabel="Previous banner image"
-                        >
-                          <Ionicons name="chevron-back" size={17} color={palette.green} />
-                        </Pressable>
                         <View style={styles.heroSlideDots}>
                           {heroSlides.map((slide, index) => (
                             <Pressable
@@ -315,14 +307,6 @@ export default function App() {
                             />
                           ))}
                         </View>
-                        <Pressable
-                          onPress={() => setActiveHeroSlide((current) => (current + 1) % heroSlides.length)}
-                          style={styles.heroSlideArrow}
-                          accessibilityRole="button"
-                          accessibilityLabel="Next banner image"
-                        >
-                          <Ionicons name="chevron-forward" size={17} color={palette.green} />
-                        </Pressable>
                       </View>
                     </View>
                   </ImageBackground>
@@ -405,7 +389,6 @@ const styles = StyleSheet.create({
   heroShade: { flex: 1, backgroundColor: 'transparent', paddingHorizontal: 24, paddingTop: 25, paddingBottom: 30, justifyContent: 'space-between' },
   heroCopy: { maxWidth: 340, paddingBottom: 2 },
   heroSlideControls: { position: 'absolute', right: 18, bottom: 16, flexDirection: 'row', alignItems: 'center', gap: 9 },
-  heroSlideArrow: { width: 31, height: 31, borderRadius: 16, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
   heroSlideDots: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 2 },
   heroSlideDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: palette.white, opacity: 0.65 },
   heroSlideDotActive: { width: 18, opacity: 1, backgroundColor: palette.white },
