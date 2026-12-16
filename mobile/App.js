@@ -154,6 +154,7 @@ export default function App() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const [activeTab, setActiveTab] = useState('home');
   const listRef = useRef(null);
 
   const loadProperties = useCallback(async (isRefresh = false) => {
@@ -289,6 +290,26 @@ export default function App() {
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => loadProperties(true)} tintColor={palette.green} />}
             showsVerticalScrollIndicator={false}
           />
+          <View style={styles.bottomNavigation}>
+            <Pressable
+              onPress={() => { setActiveTab('home'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}
+              style={styles.bottomNavigationItem}
+              accessibilityRole="button"
+              accessibilityState={{ selected: activeTab === 'home' }}
+            >
+              <Text style={[styles.bottomNavigationText, activeTab === 'home' && styles.bottomNavigationTextActive]}>HOME</Text>
+              <View style={[styles.bottomNavigationIndicator, activeTab === 'home' && styles.bottomNavigationIndicatorActive]} />
+            </Pressable>
+            <Pressable
+              onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 510, animated: true }); }}
+              style={styles.bottomNavigationItem}
+              accessibilityRole="button"
+              accessibilityState={{ selected: activeTab === 'properties' }}
+            >
+              <Text style={[styles.bottomNavigationText, activeTab === 'properties' && styles.bottomNavigationTextActive]}>PROPERTIES</Text>
+              <View style={[styles.bottomNavigationIndicator, activeTab === 'properties' && styles.bottomNavigationIndicatorActive]} />
+            </Pressable>
+          </View>
           {!loading && !error && filteredProperties.length === 0 && properties.length > 0 && (
             <View style={styles.searchEmpty}><Text style={styles.searchEmptyText}>No matches. Try another search.</Text></View>
           )}
@@ -301,7 +322,13 @@ export default function App() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: palette.canvas },
   screen: { flex: 1, backgroundColor: palette.canvas },
-  listContent: { paddingBottom: 30 },
+  listContent: { paddingBottom: 100 },
+  bottomNavigation: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 66, backgroundColor: palette.white, borderTopWidth: 1, borderTopColor: palette.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingBottom: 5 },
+  bottomNavigationItem: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'center' },
+  bottomNavigationText: { color: palette.muted, fontSize: 10, fontWeight: '700', letterSpacing: 1.1 },
+  bottomNavigationTextActive: { color: palette.greenDark },
+  bottomNavigationIndicator: { width: 20, height: 2, backgroundColor: 'transparent', marginTop: 7 },
+  bottomNavigationIndicatorActive: { backgroundColor: palette.green },
   heroBanner: { height: 410, width: '100%', backgroundColor: '#24372E' },
   heroBannerImage: { resizeMode: 'cover' },
   heroShade: { flex: 1, backgroundColor: 'rgba(12, 22, 17, 0.43)', paddingHorizontal: 23, paddingTop: 22, paddingBottom: 34, justifyContent: 'space-between' },
