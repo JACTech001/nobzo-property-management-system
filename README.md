@@ -13,12 +13,12 @@ A simplified property management application built for the NOBZO Verse Limited F
 
 ## Repository structure
 
-- `backend/` — Express REST API, Prisma schema, and database seed.
+- `backend/` — Express REST API, Prisma schema, migrations, and database seed.
 - `mobile/` — React Native application built with Expo.
 
 ## Backend setup
 
-Requirements: Node.js 18+ and an online PostgreSQL database (Neon PostgreSQL is the intended provider).
+Requirements: Node.js and an online PostgreSQL database (Neon PostgreSQL was used for development).
 
 1. Open a terminal in `backend/`.
 2. Install dependencies:
@@ -27,17 +27,18 @@ Requirements: Node.js 18+ and an online PostgreSQL database (Neon PostgreSQL is 
    npm install
    ```
 
-3. Copy `.env.example` to `.env` and set:
-   - `DATABASE_URL` — PostgreSQL connection string from the Neon project.
-   - `JWT_SECRET` — a strong random secret (at least 32 characters).
-   - `CLIENT_ORIGIN` — allowed client origin, or `*` during local development only.
+3. Copy `.env.example` to `.env` and configure:
+   - `DATABASE_URL` — pooled PostgreSQL connection string.
+   - `DIRECT_URL` — direct PostgreSQL connection string for migrations.
+   - `JWT_SECRET` — a strong, private secret of at least 32 characters.
+   - `CLIENT_ORIGIN` — allowed client origin (use a specific origin in production).
    - `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` — initial administrator account details.
 
-4. Generate the Prisma client and apply the schema:
+4. Generate Prisma Client and apply the committed migrations:
 
    ```bash
    npm run prisma:generate
-   npx prisma migrate dev --name init
+   npm run prisma:migrate:deploy
    ```
 
 5. Create the initial administrator:
@@ -78,22 +79,41 @@ For protected endpoints, send `Authorization: Bearer <token>`.
 
 ## Mobile setup
 
-Requirements: Node.js 18+ and Expo Go or an Android/iOS simulator.
+Requirements: Node.js and Expo Go or an Android/iOS simulator.
 
 1. Open a terminal in `mobile/`.
-2. Install dependencies with `npm install`.
-3. Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL` to the backend API URL. For a physical phone, use the computer's LAN IP address (for example, `http://192.168.1.10:5000/api`) instead of `localhost`.
-4. Start Expo with `npx expo start` and open the app in Expo Go or a simulator.
+2. Install dependencies:
 
-The app requests property data from `GET /api/properties` and `GET /api/properties/:id`. It includes loading, error, empty, pull-to-refresh, and property detail states.
+   ```bash
+   npm install
+   ```
+
+3. Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL` to the backend API URL. For a physical phone, use the computer's LAN IP address (for example, `http://192.168.1.10:5000/api`) instead of `localhost`.
+4. Start Expo:
+
+   ```bash
+   npx expo start
+   ```
+
+Open the app in Expo Go or a simulator. The app requests property data from `GET /api/properties` and `GET /api/properties/:id`. It includes loading, error, empty, pull-to-refresh, and property detail states.
 
 ## Security notes
 
 - Passwords are stored as bcrypt hashes, never as plain text.
-- The public registration endpoint always creates a standard `USER`; it cannot grant administrator privileges.
+- Public registration always creates a standard `USER`; it cannot grant administrator privileges.
 - Property write operations require an authenticated `ADMIN` account.
-- Keep `.env` out of Git. Never put database credentials or JWT secrets in the mobile app.
+- Keep `.env` files out of Git. Never put database credentials or JWT secrets in the mobile app.
+- Use a unique production JWT secret and rotate any credentials or tokens exposed during development.
+- Configure a specific allowed client origin for production rather than using the development wildcard.
 
-## Current implementation status
+## Verification status
 
-Backend routes, authentication, property CRUD handlers, validation, Prisma models, admin seeding, and initial Swagger documentation have been added to the `development` branch. Database provisioning, migrations, runtime tests, and the Expo mobile implementation are still pending. Do not treat the project as fully tested or assessment-ready until those steps are completed.
+The development implementation has been exercised locally:
+
+- Neon PostgreSQL database provisioned and Prisma migration applied.
+- Administrator seed and login tested.
+- Property create, list, retrieve, update, delete, and not-found responses tested through Swagger/API.
+- Expo app started in Expo Go and connected to the local API over the same Wi-Fi network.
+- Expo Doctor reported 20/20 checks passing.
+
+Before submission, capture and add screenshots of the mobile property list, property details, and Swagger API documentation. Also perform a final clean install from the committed lockfiles and verify the app against the configured API.
