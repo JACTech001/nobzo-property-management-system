@@ -7,9 +7,14 @@ async function authenticate(req, res, next) {
     return res.status(401).json({ success: false, message: 'Authentication required' });
   }
 
+  let payload;
   try {
-    const token = header.slice(7);
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    payload = jwt.verify(header.slice(7), process.env.JWT_SECRET);
+  } catch (error) {
+    return res.status(401).json({ success: false, message: 'Invalid or expired authentication token' });
+  }
+
+  try {
     const user = await prisma.user.findUnique({
       where: { id: payload.userId },
       select: { id: true, name: true, email: true, role: true }
@@ -18,9 +23,9 @@ async function authenticate(req, res, next) {
       return res.status(401).json({ success: false, message: 'Invalid authentication token' });
     }
     req.user = user;
-    next();
+    return next();
   } catch (error) {
-    return res.status(401).json({ success: false, message: 'Invalid or expired authentication token' });
+    return next(error);
   }
 }
 
@@ -29,7 +34,7 @@ function authorize(...roles) {
     if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({ success: false, message: 'You do not have permission to perform this action' });
     }
-    next();
+    return next();
   };
 }
 
