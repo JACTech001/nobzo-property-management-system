@@ -271,7 +271,7 @@ export default function App() {
                       </View>
                       <View style={styles.heroCopy}>
                         <Text style={styles.heroEyebrow}>A PLACE TO CALL YOUR OWN</Text>
-                        <Text style={styles.heading}>Find a place{ '\\n' }that feels like{ '\\n' }<Text style={styles.headingAccent}>yours.</Text></Text>
+                        <Text style={styles.heading}>Find a place{'\n'}that feels like{'\n'}<Text style={styles.headingAccent}>yours.</Text></Text>
                         <Text style={styles.subheading}>Explore properties selected for the way you want to live.</Text>
                         <Pressable style={({ pressed }) => [styles.heroAction, pressed && styles.actionPressed]} onPress={() => { setActiveTab('properties'); listRef.current?.scrollToOffset({ offset: 0, animated: true }); }}>
                           <Text style={styles.heroActionText}>EXPLORE PROPERTIES</Text>
